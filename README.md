@@ -209,4 +209,4 @@ Alternatives
 
 * [John Mettraux's EDICT2 Japanese-English Kindle dictionary](https://github.com/jmettraux/edict2-kindle)
 
-* [Amazon Kindle Store](http://www.amazon.com/s/url=search-alias%3Ddigital-text&field-keywords=japanese+english+dictionary)
+* [Amazon Kindle Store](https://www.amazon.com/s?k=japanese+english+dictionary&i=digital-text)
