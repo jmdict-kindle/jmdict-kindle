@@ -8,7 +8,7 @@ A build pipeline that turns the JMdict (Japanese–English), JMnedict (Japanese 
 
 ## Commands
 
-- `make`: download the source data, generate everything and build all `.mobi` files. On Linux, it downloads the legacy `kindlegen` binary into `cache/`. Under WSL, use `make ISWSL=TRUE`, which calls Kindle Previewer through PowerShell and skips `combined.mobi`.
+- `make`: download the source data, generate everything and build all `.mobi` files. On Linux, it downloads the legacy `kindlegen` binary into `cache/`. On Windows, run it inside WSL 2 (WSL 1 can't run the 32-bit `kindlegen`).
 - `make jmdict.mobi` / `make jmnedict.mobi` / `make combined.mobi`: build a single dictionary.
 - `make jmdict.opf`: run only the Python generation step. It writes the `.opf`, the `entry-*.html` files and the cover. This is the step to iterate on, since the `kindlegen` step is slow.
 - Make variables (see the top of `Makefile`): `SENTENCES` (5 by default, at most 2 for combined), `ONLY_CHECKED_SENTENCES`, `PRONUNCIATIONS` (passes `-p`), `ADDITIONAL_INFO` (passes `-i`), `COMPRESSION`.

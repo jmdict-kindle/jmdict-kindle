@@ -13,7 +13,6 @@
 entry-*.html
 kindlegen
 /.vscode
-/out
 __pycache__/
 /cache
 # Local agent instructions and settings (AGENTS.md is the shared, committed file)

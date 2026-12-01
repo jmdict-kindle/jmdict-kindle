@@ -63,7 +63,7 @@ jobs:
       if: ${{ steps.download-cache.outputs.cache-hit != 'true' }}
       run: make -B JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2
     - name: make
-      run: make ISWSL=FALSE
+      run: make
       env:
         MAKEFLAGS: -j2
         PYTHON3: /usr/bin/python3
@@ -72,51 +72,6 @@ jobs:
       with:
         name: mobi
         path: '*.mobi'
-
-  # Build on Windows inside WSL2, with the same Makefile path and static 32-bit
-  # Linux kindlegen as the Linux job: WSL2 runs a real Linux kernel, unlike
-  # WSL1, which can't run 32-bit binaries.
-  build_windows:
-    needs: black
-    runs-on: windows-latest
-    steps:
-    - uses: actions/checkout@v7
-      with:
-        fetch-depth: 1
-    - uses: Vampire/setup-wsl@v7
-      with:
-        distribution: Ubuntu-24.04
-        set-as-default: 'true'
-        use-cache: 'true'
-        additional-packages:
-          make
-          python3-cairo
-          python3-pil
-          python3-htmlmin
-    # See the build job.
-    - name: download-cache-key
-      id: download-cache-key
-      shell: bash
-      run: echo "period=$(( $(date -u +%s) / 172800 ))" >> "$GITHUB_OUTPUT"
-    - name: download-cache
-      if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-      uses: actions/cache@v6
-      with:
-        path: |
-          JMdict_e.gz
-          JMnedict.xml.gz
-          sentences.tar.bz2
-          jpn_indices.tar.bz2
-          cache/kindlegen_linux_2.6_i386_v2_9.tar.gz
-        key: downloads-${{ runner.os }}-${{ steps.download-cache-key.outputs.period }}
-        restore-keys: downloads-${{ runner.os }}-
-    - name: refresh-downloads
-      if: ${{ steps.download-cache.outputs.cache-hit != 'true' }}
-      shell: wsl-bash {0}
-      run: make -B JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2
-    - name: make
-      shell: wsl-bash {0}
-      run: make -j2
 
   # See https://github.com/actions/upload-release-asset
   release:

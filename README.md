@@ -111,13 +111,9 @@ Building from source
 
 Requirements:
 
-* Linux, Windows with Cygwin or WSL (might also work on macOS with a few changes)
-* Kindle Previewer if building on Windows or WSL [Kindle Previewer](https://kdp.amazon.com/en_US/help/topic/G202131170)
+* Linux, or Windows with [WSL 2](https://learn.microsoft.com/en-us/windows/wsl/install) (might also work on macOS with a few changes)
 
-  * Kindle Previewer has to be added to PATH. If normally installed add it by executing (for this change to take effect, please close all cmd and powershell windows):
-  ```powershell
-  Set-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Environment' -Name PATH -Value ((Get-ItemProperty -Path 'Registry::HKEY_CURRENT_USER\Environment' -Name PATH).path + ";$env:APPDATA\Amazon")
-  ```
+  * On Windows, run all the commands below inside WSL 2. WSL 1 can't run the 32-bit `kindlegen` the build downloads.
 
 * Python version 3
 
@@ -130,7 +126,6 @@ Inside of the makefile you can change the max number of sentences per entry, com
 ```makefile
 # The Kindle Publishing Guidelines recommend -c2 (huffdic compression),
 # but it is excruciatingly slow. That's why -c1 is selected by default.
-# Compression currently is not officially supported by Kindle Previewer according to the documentation
 COMPRESSION ?= 1
 
 # Sets the max sentences per entry only for the jmdict.mobi.
@@ -153,7 +148,7 @@ PRONUNCIATIONS ?= TRUE
 ADDITIONAL_INFO ?= TRUE
 ```
 
-Build with make to create all 3 dictionaries (_Note the combined dictionary will not build with Kindle Previewer due to size constraints_):
+Build with make to create all 3 dictionaries:
 ```
 make
 ```
@@ -162,17 +157,6 @@ or use any of the following commands to create a specific one:
 make jmdict.mobi
 make jmnedict.mobi
 make combined.mobi
-```
-
-If you build it on WSL the commands are as follows:
-```
-make ISWSL=TRUE
-```
-or use any of the following commands to create a specific one:
-```
-make jmdict.mobi ISWSL=TRUE
-make jmnedict.mobi ISWSL=TRUE
-make combined.mobi ISWSL=TRUE
 ```
 
 Create a Pull Request
