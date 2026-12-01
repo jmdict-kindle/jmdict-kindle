@@ -35,7 +35,6 @@ from pronunciation import Pronunciation
 import argparse
 from types import SimpleNamespace
 
-
 # limit the number of entries for quick experiments
 MAX_ENTRIES = sys.maxsize
 
