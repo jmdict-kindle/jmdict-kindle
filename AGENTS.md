@@ -1,0 +1,40 @@
+# AGENTS.md
+
+This file provides guidance to AI coding agents (Claude Code, Codex, Copilot, etc.) when working with code in this repository.
+
+## What this is
+
+A build pipeline that turns the JMdict (Japanese–English), JMnedict (Japanese names) and Tatoeba (example sentences) databases into Kindle `.mobi` dictionaries for e-Ink devices. There are three outputs: `jmdict.mobi`, `jmnedict.mobi` and `combined.mobi` (both data sets, but with sentences and pronunciations reduced or removed to stay under the size limit).
+
+## Commands
+
+- `make`: download the source data, generate everything and build all `.mobi` files. On Linux, it downloads the legacy `kindlegen` binary into `cache/`. Under WSL, use `make ISWSL=TRUE`, which calls Kindle Previewer through PowerShell and skips `combined.mobi`.
+- `make jmdict.mobi` / `make jmnedict.mobi` / `make combined.mobi`: build a single dictionary.
+- `make jmdict.opf`: run only the Python generation step. It writes the `.opf`, the `entry-*.html` files and the cover. This is the step to iterate on, since the `kindlegen` step is slow.
+- Make variables (see the top of `Makefile`): `SENTENCES` (5 by default, at most 2 for combined), `ONLY_CHECKED_SENTENCES`, `PRONUNCIATIONS` (passes `-p`), `ADDITIONAL_INFO` (passes `-i`), `COMPRESSION`.
+- Run the generator directly: `python3 jmdict.py -d j|n|c [-s N] [-a] [-p] [-i]`. It expects the downloaded `JMdict_e.gz`, `JMnedict.xml.gz`, `sentences.tar.bz2` and `jpn_indices.tar.bz2` in the current directory.
+- For quick experiments, lower `MAX_ENTRIES` in `jmdict.py` to parse only part of the dictionary.
+- Formatting: CI fails if the code is not formatted with **black 26** (`black .`; settings are in `pyproject.toml`). Run it before committing.
+- `make clean` removes generated files and downloads. `make clean_all` also removes the `.mobi` files.
+
+There is no test suite. The CI job (`.github/workflows/build.yml`) checks formatting with black and then runs a full `make` on Ubuntu. Pushing a tag creates a draft GitHub release with the three `.mobi` files.
+
+To check a change for regressions, compare the generated `entry-*.html` files before and after it. The HTML is minified, so it can help to pretty-print it first. The `entry-pretty-print.sed` script (`sed -f entry-pretty-print.sed entry-<dict>-<section>.html`) inserts line breaks around the main tags (one sense, orthography and inflected form per line) for this purpose. It needs GNU sed (`gsed` on macOS).
+
+## Architecture
+
+The data flows in one direction, all driven by `jmdict.py:main()`:
+
+1. **Parsing** (`jmdict.py`): an Expat-based streaming tokenizer (`XmlTokenizer`) feeds a small recursive-descent parser (`XmlParser`). `JMdictParser` and `JMnedictParser` build `Entry` objects. The XML encodes POS and dialect tags as DTD entities. The tokenizer records the entity declarations so the parser can map expanded text back to the short entity names (for example `v5k`). The inflection and POS code depends on those short names.
+2. **Inflections** (`inflections.py`): while parsing, `inflect(word, pos)` generates the conjugated forms of each non-katakana orthography for each POS. The forms are stored in `Ortho.inflgrps` and become `<idx:infl>/<idx:iform>` entries, which is how Kindle finds inflected words. An `InflectionError` is a warning (the word doesn't match the expected ending for its POS), not a fatal error.
+3. **Uncommon-kanji pruning**: `remove_orthos_for_uncommon_kanji` drops non-priority orthographies that are also a common spelling of another entry. This prevents rare entries from taking over lookups.
+4. **Enrichment** (optional): `pronunciation.py` adds pitch-accent data from `pronunciation/ACCDB_unicode.csv` and `pronunciation/accents.tsv` to `Reading.pronunciation`, and `format_pronunciations` renders it (underline = low, ꜜ = drop, ° = nasal). `exampleSentences.py` extracts the Tatoeba tarballs and attaches `Sentence`s to entries by matching orthographies, preferring "good"/verified sentences.
+5. **Output** (`dictionary.py:write_index`): sorts the entries, splits them into one `entry-<dict>-<section>.html` per leading kana section, writes the Kindle `idx:` markup, minifies the HTML with `htmlmin`, draws the cover with `cover.py` (pycairo + Pillow) and writes `<dict>.opf`. The `.opf` references `style.css` and the hand-written `*-[Ff]rontmatter.html` files. Vocabulary entries go in index `v` and names in index `n`. The combined dictionary uses no named default index.
+
+The core data types (`Entry`, `Ortho`, `Kanji`, `Reading`, `Sense`, `Sentence`) are defined in `dictionary.py`. Modules share names through `from x import *`.
+
+## Constraints
+
+- Kindle size limit: the combined dictionary must stay under about 650MB, which is why the Makefile caps its sentences. Keep size in mind when adding per-entry content.
+- Generated files (`*.opf`, `entry-*.html`, covers, downloads, `*.mobi`) are git-ignored and clutter the repo root. Don't commit them.
+- `inflections.py` is GPL-2+ (it comes from the Choplair Nihongo conjugator). The rest of the code is MIT.
