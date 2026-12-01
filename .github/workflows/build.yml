@@ -117,11 +117,6 @@ jobs:
     - name: make
       shell: wsl-bash {0}
       run: make -j2
-    - name: upload-artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: mobi_windows
-        path: '*.mobi'
 
   # See https://github.com/actions/upload-release-asset
   release:
