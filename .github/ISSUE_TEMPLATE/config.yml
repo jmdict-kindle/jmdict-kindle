@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Wrong or missing word or name
+    url: https://www.edrdg.org/jmwsgi/srchform.py
+    about: Translations, readings and entries come from JMdict and JMnedict. Submit corrections through JMdictDB.
+  - name: Wrong example sentence
+    url: https://tatoeba.org/
+    about: Example sentences come from Tatoeba. Comment on the sentence there.

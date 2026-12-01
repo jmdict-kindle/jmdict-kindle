@@ -1,0 +1,51 @@
+name: Bug report
+description: A lookup, an entry or the build doesn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Wrong or missing translations, readings or entries come from upstream data. Please report those through [JMdictDB](https://www.edrdg.org/jmwsgi/srchform.py) (words and names) or [Tatoeba](https://tatoeba.org/) (example sentences) instead. See [CONTRIBUTING.md](https://github.com/jmdict-kindle/jmdict-kindle/blob/main/CONTRIBUTING.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The word you looked up (or the command you ran), what you expected, and what you got. Screenshots help.
+    validations:
+      required: true
+  - type: dropdown
+    id: dictionary
+    attributes:
+      label: Dictionary file
+      options:
+        - jmdict.mobi
+        - jmnedict.mobi
+        - combined.mobi
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Release version
+      description: The release you downloaded, or the commit you built from.
+      placeholder: e.g. 3.0.20240407
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Kindle model
+      placeholder: e.g. Kindle Paperwhite (11th generation)
+  - type: input
+    id: firmware
+    attributes:
+      label: Kindle firmware version
+      description: On the Kindle, Settings, then Device Options, then Device Info.
+      placeholder: e.g. 5.17.1
+  - type: textarea
+    id: logs
+    attributes:
+      label: Build output
+      description: If the build fails, the end of the output.
+      render: text

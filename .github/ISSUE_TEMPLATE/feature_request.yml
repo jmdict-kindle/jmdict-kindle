@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest an improvement to the dictionaries or the build.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+      description: What should change, and why it would help. Examples or screenshots from other dictionaries help.
+    validations:
+      required: true

@@ -159,13 +159,10 @@ make jmnedict.mobi
 make combined.mobi
 ```
 
-Create a Pull Request
-=====
-Before making a pull request please ensure the formatting of your python code is correct. To do this please install [black](https://pypi.org/project/black/) and run
+Contributing
+============
 
-```powershell
-black .
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report problems and send changes.
 
 To do
 =====
