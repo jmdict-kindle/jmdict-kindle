@@ -23,6 +23,15 @@ ADDITIONAL_INFO ?= TRUE
 
 ISWSL ?= FALSE
 
+# Fail fast and retry on stalled or refused connections, instead of hanging
+# on wget's default 15-minute read timeout and 20 tries.
+WGET ?= wget -nv --timeout=30 --tries=3 --retry-connrefused
+
+# EDRDG's documented https://ftp.edrdg.org/ URL has a certificate for
+# www.edrdg.org only, so use that host instead.
+EDRDG_URL ?= https://www.edrdg.org/pub/Nihongo
+TATOEBA_URL ?= https://downloads.tatoeba.org/exports
+
 ifeq ($(PRONUNCIATIONS), TRUE)
 	FLAGS += -p
 endif
@@ -67,7 +76,7 @@ cache:
 	
 # Note that kindlegen was officially replaced by Kindle Previewer
 cache/kindlegen_linux_2.6_i386_v2_9.tar.gz: cache
-	wget -nv -O $@ https://www.dropbox.com/s/dl/vvg1n3mu04fdkoh
+	$(WGET) -O $@ https://www.dropbox.com/s/dl/vvg1n3mu04fdkoh
 
 # See also https://wiki.mobileread.com/wiki/KindleGen
 kindlegen: cache/kindlegen_linux_2.6_i386_v2_9.tar.gz
@@ -77,16 +86,16 @@ endif
 endif
 
 JMdict_e.gz:
-	wget -nv -N http://ftp.edrdg.org/pub/Nihongo/$@
+	$(WGET) -N $(EDRDG_URL)/$@
 
 JMnedict.xml.gz:
-	wget -nv -N http://ftp.edrdg.org/pub/Nihongo/$@
+	$(WGET) -N $(EDRDG_URL)/$@
 
 sentences.tar.bz2:
-	wget -nv -N https://downloads.tatoeba.org/exports/$@
+	$(WGET) -N $(TATOEBA_URL)/$@
 
 jpn_indices.tar.bz2:
-	wget -nv -N https://downloads.tatoeba.org/exports/$@
+	$(WGET) -N $(TATOEBA_URL)/$@
 
 jmdict.opf: JMdict_e.gz sentences.tar.bz2 jpn_indices.tar.bz2 style.css JMdict-frontmatter.html
 ifeq ($(ONLY_CHECKED_SENTENCES), TRUE)
