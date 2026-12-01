@@ -48,6 +48,7 @@ jobs:
       id: download-cache-key
       run: echo "period=$(( $(date -u +%s) / 172800 ))" >> "$GITHUB_OUTPUT"
     - name: download-cache
+      id: download-cache
       if: ${{ !startsWith(github.ref, 'refs/tags/') }}
       uses: actions/cache@v6
       with:
