@@ -75,7 +75,8 @@ cache:
 	mkdir $@
 	
 # Note that kindlegen was officially replaced by Kindle Previewer
-cache/kindlegen_linux_2.6_i386_v2_9.tar.gz: cache
+# Order-only, so that the directory's timestamp doesn't trigger a re-download.
+cache/kindlegen_linux_2.6_i386_v2_9.tar.gz: | cache
 	$(WGET) -O $@ https://www.dropbox.com/s/dl/vvg1n3mu04fdkoh
 
 # See also https://wiki.mobileread.com/wiki/KindleGen
