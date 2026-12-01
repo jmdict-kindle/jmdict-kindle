@@ -41,7 +41,9 @@ jobs:
       run: sudo apt-get install -qq -y --no-install-recommends python3-cairo python3-pil python3-htmlmin
     # Reuse the downloaded data for up to 48 hours (a new key every 172800
     # seconds), to be gentle on the upstream servers and robust to their
-    # outages. Tag builds always download fresh data.
+    # outages. Without a fresh cache, restore the newest older one and try to
+    # refresh it, falling back to the older files if the download fails.
+    # Tag builds always download fresh data.
     - name: download-cache-key
       id: download-cache-key
       run: echo "period=$(( $(date -u +%s) / 172800 ))" >> "$GITHUB_OUTPUT"
@@ -55,7 +57,11 @@ jobs:
           sentences.tar.bz2
           jpn_indices.tar.bz2
           cache/kindlegen_linux_2.6_i386_v2_9.tar.gz
-        key: downloads-${{ runner.os }}-${{ hashFiles('Makefile') }}-${{ steps.download-cache-key.outputs.period }}
+        key: downloads-${{ runner.os }}-${{ steps.download-cache-key.outputs.period }}
+        restore-keys: downloads-${{ runner.os }}-
+    - name: refresh-downloads
+      if: ${{ steps.download-cache.outputs.cache-hit != 'true' }}
+      run: make -B JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2
     - name: make
       run: make ISWSL=FALSE
       env:

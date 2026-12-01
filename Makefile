@@ -32,6 +32,12 @@ WGET ?= wget -nv --timeout=30 --tries=3 --retry-connrefused
 EDRDG_URL ?= https://www.edrdg.org/pub/Nihongo
 TATOEBA_URL ?= https://downloads.tatoeba.org/exports
 
+# Download $(1) into the target through a temporary file, so that a failed
+# download never leaves a truncated file behind. If the download fails but an
+# older copy of the target exists (for example, one restored from the CI
+# cache and refreshed with `make -B`), keep using it with a warning.
+download = $(WGET) -O $@.tmp $(1) && mv $@.tmp $@ || { rm -f $@.tmp; test -s $@ && echo "warning: failed to download $(1); using the existing $@" >&2; }
+
 ifeq ($(PRONUNCIATIONS), TRUE)
 	FLAGS += -p
 endif
@@ -87,16 +93,16 @@ endif
 endif
 
 JMdict_e.gz:
-	$(WGET) -N $(EDRDG_URL)/$@
+	$(call download,$(EDRDG_URL)/$@)
 
 JMnedict.xml.gz:
-	$(WGET) -N $(EDRDG_URL)/$@
+	$(call download,$(EDRDG_URL)/$@)
 
 sentences.tar.bz2:
-	$(WGET) -N $(TATOEBA_URL)/$@
+	$(call download,$(TATOEBA_URL)/$@)
 
 jpn_indices.tar.bz2:
-	$(WGET) -N $(TATOEBA_URL)/$@
+	$(call download,$(TATOEBA_URL)/$@)
 
 jmdict.opf: JMdict_e.gz sentences.tar.bz2 jpn_indices.tar.bz2 style.css JMdict-frontmatter.html
 ifeq ($(ONLY_CHECKED_SENTENCES), TRUE)
