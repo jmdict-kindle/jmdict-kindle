@@ -15,3 +15,8 @@ kindlegen
 /.vscode
 /out
 __pycache__/
+/cache
+# Local agent instructions and settings (AGENTS.md is the shared, committed file)
+/CLAUDE.md
+/CLAUDE.local.md
+/.claude/settings.local.json
