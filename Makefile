@@ -4,7 +4,7 @@ COMPRESSION ?= 1
 
 # Sets the max sentences per entry
 # If there are too many sentences for the combined dictionary,
-# it will not build (exceeds 650MB size limit). The amount is limited to 0 in this makefile for the combined.mobi
+# it will not build (exceeds 650MB size limit). The amount is limited to 2 in this makefile for the combined.mobi
 SENTENCES ?= 5
 
 # This flag determines wheter only good and verified sentences are used in the
@@ -83,6 +83,10 @@ endif
 jmnedict.opf: JMnedict.xml.gz style.css JMnedict-Frontmatter.html
 	$(PYTHON3) jmdict.py -d n $(FLAGS)
 
+# The combined dictionary deliberately leaves out $(FLAGS) (pronunciations and
+# additional info) and -a (unchecked sentences), and caps the sentences at 2,
+# so that it stays under the 650MB size limit.  See commits b72a48c, 52429ea
+# and 8dfb7be, and PR #7.
 combined.opf: JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2 style.css Combined-Frontmatter.html
 	if [ $(SENTENCES) -gt 2 ]; then \
 		$(PYTHON3) jmdict.py -s 2 -d c ; \
