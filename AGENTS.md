@@ -14,6 +14,7 @@ A build pipeline that turns the JMdict (Japanese–English), JMnedict (Japanese 
 - Make variables (see the top of `Makefile`): `SENTENCES` (5 by default, at most 2 for combined), `ONLY_CHECKED_SENTENCES`, `PRONUNCIATIONS` (passes `-p`), `ADDITIONAL_INFO` (passes `-i`), `COMPRESSION`.
 - Run the generator directly: `python3 jmdict.py -d j|n|c [-s N] [-a] [-p] [-i]`. It expects the downloaded `JMdict_e.gz`, `JMnedict.xml.gz`, `sentences.tar.bz2` and `jpn_indices.tar.bz2` in the current directory.
 - For quick experiments, lower `MAX_ENTRIES` in `jmdict.py` to parse only part of the dictionary.
+- Dependencies and the supported Python versions (3.11 and 3.12; `htmlmin` breaks on 3.13) are declared in `pyproject.toml`.
 - Formatting: CI fails if the code is not formatted with **black 26** (`black .`; settings are in `pyproject.toml`). Run it before committing.
 - `make clean` removes generated files and downloads. `make clean_all` also removes the `.mobi` files.
 

@@ -1,4 +1,27 @@
+[project]
+name = "jmdict-kindle"
+version = "3.0"
+description = "Japanese-English dictionaries for Kindle, built from JMdict, JMnedict and Tatoeba"
+readme = "README.md"
+license = "MIT AND GPL-2.0-or-later"
+# htmlmin imports the cgi module, which Python 3.13 removed.
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "htmlmin",
+    "Pillow",
+    "pycairo",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26,<27",
+    "pytest",
+]
+
+[tool.uv]
+# This is an application, not an installable package.
+package = false
+
 [tool.black]
 line-length = 88
-target-version = ['py38','py39','py310']
 required-version = '26'
