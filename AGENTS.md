@@ -12,8 +12,9 @@ A build pipeline that turns the JMdict (Japanese–English), JMnedict (Japanese 
 - `make jmdict.mobi` / `make jmnedict.mobi` / `make combined.mobi`: build a single dictionary.
 - `make jmdict.opf`: run only the Python generation step. It writes the `.opf`, the `entry-*.html` files and the cover. This is the step to iterate on, since the `kindlegen` step is slow.
 - Make variables (see the top of `Makefile`): `SENTENCES` (5 by default, at most 2 for combined), `ONLY_CHECKED_SENTENCES`, `PRONUNCIATIONS` (passes `-p`), `ADDITIONAL_INFO` (passes `-i`), `COMPRESSION`.
-- Run the generator directly: `python3 jmdict.py -d j|n|c [-s N] [-a] [-p] [-i]`. It expects the downloaded `JMdict_e.gz`, `JMnedict.xml.gz`, `sentences.tar.bz2` and `jpn_indices.tar.bz2` in the current directory.
-- For quick experiments, lower `MAX_ENTRIES` in `jmdict.py` to parse only part of the dictionary.
+- Run the generator directly: `python3 jmdict.py -d j|n|c [-s N] [-a] [-p] [-i]`. By default it reads the downloaded `JMdict_e.gz`, `JMnedict.xml.gz`, `sentences.tar.bz2` and `jpn_indices.tar.bz2` from the current directory and writes its output there; `--jmdict`, `--jmnedict`, `--tatoeba-sentences`, `--tatoeba-indices`, `--pronunciation-dir` and `-o`/`--output-dir` change that (see `--help`).
+- For quick experiments, `--max-entries N` parses only the first N entries of each source. It skips the uncommon-kanji pruning, which needs the whole dictionary.
+- The date in each `.opf` comes from the `<!-- JMdict created: YYYY-MM-DD -->` comment in the source XML (the later of the two dates for the combined dictionary). The `.opf` identifier comes from Python's string hash, so set `PYTHONHASHSEED` to get the same `.opf` on every run.
 - Dependencies and the supported Python versions (3.11 and 3.12; `htmlmin` breaks on 3.13) are declared in `pyproject.toml`.
 - Formatting: CI fails if the code is not formatted with **black 26** (`black .`; settings are in `pyproject.toml`). Run it before committing.
 - `make clean` removes generated files and downloads. `make clean_all` also removes the `.mobi` files.

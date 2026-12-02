@@ -1,4 +1,5 @@
-﻿import tarfile
+﻿import os
+import tarfile
 import sys
 import csv
 import linecache
@@ -7,14 +8,22 @@ import re
 from dictionary import *
 
 
+def extract(archive, directory):
+    with tarfile.open(archive, "r:bz2") as tar:
+        # The "data" filter rejects absolute paths, links out of the
+        # directory and other unsafe members.
+        tar.extractall(directory, filter="data")
+
+
 class ExampleSentences:
-    def __init__(self, indices_tar, sentences_tar, entries):
-        tarfile.open(indices_tar, "r:bz2").extractall()
-        tarfile.open(sentences_tar, "r:bz2").extractall()
-        csv_file = open("jpn_indices.csv", encoding="utf-8")
+    def __init__(self, indices_tar, sentences_tar, entries, extract_dir="."):
+        extract(indices_tar, extract_dir)
+        extract(sentences_tar, extract_dir)
+        csv_file = open(os.path.join(extract_dir, "jpn_indices.csv"), encoding="utf-8")
         self.__jpn_indices = csv.reader(csv_file, delimiter="\t")
 
-        sentences_file = open("sentences.csv", encoding="utf-8")
+        self.__sentences_csv = os.path.join(extract_dir, "sentences.csv")
+        sentences_file = open(self.__sentences_csv, encoding="utf-8")
         for self.sentences_count, l in enumerate(sentences_file):
             pass
 
@@ -37,7 +46,7 @@ class ExampleSentences:
         else:
             current_line = id
 
-        line = linecache.getline("sentences.csv", current_line)
+        line = linecache.getline(self.__sentences_csv, current_line)
         columns = line.split("\t")
         columns[0] = int(columns[0])
         old_distance = abs(columns[0] - id)
@@ -45,7 +54,7 @@ class ExampleSentences:
         while columns[0] != id:
             assert columns[0] >= current_line, "The sentence list is not ordered"
             current_line = current_line - (columns[0] - id)
-            line = linecache.getline("sentences.csv", current_line)
+            line = linecache.getline(self.__sentences_csv, current_line)
             columns = line.split("\t")
             columns[0] = int(columns[0])
 
@@ -56,13 +65,13 @@ class ExampleSentences:
                 if columns[0] > id:
                     while columns[0] > id:
                         current_line -= 1
-                        line = linecache.getline("sentences.csv", current_line)
+                        line = linecache.getline(self.__sentences_csv, current_line)
                         columns = line.split("\t")
                         columns[0] = int(columns[0])
                 elif columns[0] < id:
                     while columns[0] < id:
                         current_line += 1
-                        line = linecache.getline("sentences.csv", current_line)
+                        line = linecache.getline(self.__sentences_csv, current_line)
                         columns = line.split("\t")
                         columns[0] = int(columns[0])
                 break

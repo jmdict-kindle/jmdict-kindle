@@ -24,11 +24,13 @@
 #
 
 
+import os
+
 import cairo
 from PIL import Image
 
 
-def createCover(title, name, width, height):
+def createCover(title, name, width, height, output_dir="."):
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, width, height)
     ctx = cairo.Context(surface)
     ctx.scale
@@ -48,13 +50,14 @@ def createCover(title, name, width, height):
     # finish
     ctx.stroke()
 
-    surface.write_to_png(f"{title}-cover.png")
+    png = os.path.join(output_dir, f"{title}-cover.png")
+    surface.write_to_png(png)
 
     # Convert to grayscale JPEG
     # XXX: Kindle does not show thumbnails for PNG covers
-    im = Image.open(f"{title}-cover.png")
+    im = Image.open(png)
     im = im.convert("L")
-    im.save(f"{title.replace(' ', '_')}-cover.jpg")
+    im.save(os.path.join(output_dir, f"{title.replace(' ', '_')}-cover.jpg"))
 
 
 # draw centered text

@@ -1,4 +1,5 @@
 import csv
+import os
 from html import escape
 import sys
 
@@ -22,9 +23,11 @@ LOW_STATE = 1
 
 
 class Pronunciation:
-    def __init__(self):
+    def __init__(self, data_dir="pronunciation"):
         self.dict = {}
-        with open("./pronunciation/ACCDB_unicode.csv", encoding="utf-8") as file:
+        with open(
+            os.path.join(data_dir, "ACCDB_unicode.csv"), encoding="utf-8"
+        ) as file:
             csv_reader = csv.DictReader(file, delimiter=",")
             for row in csv_reader:
                 self.dict[
@@ -36,7 +39,7 @@ class Pronunciation:
                     "source": "ACCDB_unicode.csv",
                 }
 
-        with open("./pronunciation/accents.tsv", encoding="utf-8") as file:
+        with open(os.path.join(data_dir, "accents.tsv"), encoding="utf-8") as file:
             csv_reader = csv.DictReader(
                 file, delimiter="\t", fieldnames=["kanjiexpr", "midashigo", "accent"]
             )

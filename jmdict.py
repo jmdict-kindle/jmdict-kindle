@@ -23,6 +23,8 @@
 #
 
 
+import os
+import re
 import sys
 import gzip
 import xml.parsers.expat
@@ -34,9 +36,6 @@ from exampleSentences import *
 from pronunciation import Pronunciation
 import argparse
 from types import SimpleNamespace
-
-# limit the number of entries for quick experiments
-MAX_ENTRIES = sys.maxsize
 
 XML_ELEMENT_START, XML_ELEMENT_END, XML_CHARACTER_DATA, XML_EOF = range(4)
 
@@ -72,6 +71,8 @@ class XmlTokenizer:
         self.final = False
         self.skip_ws = skip_ws
         self.entities = {}
+        # Date from the "<!-- JMdict created: YYYY-MM-DD -->" comment.
+        self.created = None
 
         self.character_pos = 0, 0
         self.character_data = ""
@@ -81,6 +82,7 @@ class XmlTokenizer:
         self.parser.EndElementHandler = self.handle_element_end
         self.parser.CharacterDataHandler = self.handle_character_data
         self.parser.EntityDeclHandler = self.handle_entity_decl_handler
+        self.parser.CommentHandler = self.handle_comment
         self.parser.SetParamEntityParsing(
             xml.parsers.expat.XML_PARAM_ENTITY_PARSING_NEVER
         )
@@ -113,6 +115,11 @@ class XmlTokenizer:
         notationName,
     ):
         self.entities[value] = entityName
+
+    def handle_comment(self, data):
+        mo = re.fullmatch(r"\s*\w+ created: (\d{4}-\d{2}-\d{2})\s*", data)
+        if mo and self.created is None:
+            self.created = mo.group(1)
 
     def finish_character_data(self):
         if self.character_data:
@@ -222,8 +229,10 @@ class XmlParser:
 class JMdictParser(XmlParser):
     # http://www.csse.monash.edu.au/~jwb/jmdict_dtd_h.html
 
-    def __init__(self, filename):
+    def __init__(self, filename, max_entries=None):
         XmlParser.__init__(self, gzip.open(filename, "rb"))
+        # Limit the number of entries, for quick experiments.
+        self.max_entries = max_entries
 
     def parse(self):
         entries = []
@@ -231,7 +240,7 @@ class JMdictParser(XmlParser):
         while self.token.type == XML_ELEMENT_START:
             entry = self.parse_entry()
             entries.append(entry)
-            if len(entries) >= MAX_ENTRIES:
+            if self.max_entries is not None and len(entries) >= self.max_entries:
                 return entries
         self.element_end("JMdict")
         entries = self.remove_orthos_for_uncommon_kanji(entries)
@@ -395,7 +404,7 @@ class JMnedictParser(JMdictParser):
         while self.token.type == XML_ELEMENT_START:
             entry = self.parse_entry()
             entries.append(entry)
-            if len(entries) >= MAX_ENTRIES:
+            if self.max_entries is not None and len(entries) >= self.max_entries:
                 return entries
         self.element_end("JMnedict")
 
@@ -509,20 +518,67 @@ def get_args():
         default=False,
         help="If this flag is set additional entry information wil be added to the dictionaries specified with -d.",
     )
+    arg_parser.add_argument(
+        "--max-entries",
+        type=int,
+        metavar="count",
+        help="Parse only the first count entries of each source, for quick experiments.",
+    )
+    arg_parser.add_argument(
+        "--jmdict",
+        default="JMdict_e.gz",
+        metavar="path",
+        help="JMdict file. Default is JMdict_e.gz",
+    )
+    arg_parser.add_argument(
+        "--jmnedict",
+        default="JMnedict.xml.gz",
+        metavar="path",
+        help="JMnedict file. Default is JMnedict.xml.gz",
+    )
+    arg_parser.add_argument(
+        "--tatoeba-sentences",
+        default="sentences.tar.bz2",
+        metavar="path",
+        help="Tatoeba sentences archive. Default is sentences.tar.bz2",
+    )
+    arg_parser.add_argument(
+        "--tatoeba-indices",
+        default="jpn_indices.tar.bz2",
+        metavar="path",
+        help="Tatoeba Japanese indices archive. Default is jpn_indices.tar.bz2",
+    )
+    arg_parser.add_argument(
+        "--pronunciation-dir",
+        default=os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "pronunciation"
+        ),
+        metavar="path",
+        help="Directory with the pitch accent data. Default is the pronunciation directory next to this script",
+    )
+    arg_parser.add_argument(
+        "-o",
+        "--output-dir",
+        default=".",
+        metavar="path",
+        help="Directory for the generated files. Default is the current directory",
+    )
     return arg_parser.parse_args()
 
 
 def main():
     args = get_args()
+    os.makedirs(args.output_dir, exist_ok=True)
 
     # Create files
     if args.dictionary.create_jmdict or args.dictionary.create_combined:
-        sys.stderr.write("Parsing JMdict_e.gz...\n")
-        parser = JMdictParser("JMdict_e.gz")
+        sys.stderr.write(f"Parsing {args.jmdict}...\n")
+        parser = JMdictParser(args.jmdict, args.max_entries)
         jmdict_entries = parser.parse()
+        jmdict_date = parser.tokenizer.created
         if args.pronunciation:
             sys.stderr.write("Adding pronunciations...\n")
-            ac = Pronunciation()
+            ac = Pronunciation(args.pronunciation_dir)
             count = ac.addPronunciation(jmdict_entries)
             sys.stderr.write(f"added {count} pronunciations\n")
         sys.stderr.write(f"Created {len(jmdict_entries)} entries\n")
@@ -530,7 +586,10 @@ def main():
         if args.sentences > 0:
             sys.stderr.write("Adding sentences...\n")
             examples = ExampleSentences(
-                "jpn_indices.tar.bz2", "sentences.tar.bz2", jmdict_entries
+                args.tatoeba_indices,
+                args.tatoeba_sentences,
+                jmdict_entries,
+                args.output_dir,
             )
             sys.stderr.write(
                 f"Sentences added: {str(examples.addExamples(not args.all_sentences, args.sentences))}\n"
@@ -545,12 +604,15 @@ def main():
             sys.stdout,
             default_index=VOCAB_INDEX,
             add_entry_info=args.info,
+            output_dir=args.output_dir,
+            date=jmdict_date,
         )
 
     if args.dictionary.create_jmnedict or args.dictionary.create_combined:
-        sys.stderr.write("Parsing JMnedict.xml.gz...\n")
-        parser = JMnedictParser("JMnedict.xml.gz")
+        sys.stderr.write(f"Parsing {args.jmnedict}...\n")
+        parser = JMnedictParser(args.jmnedict, args.max_entries)
         jmnedict_entries = parser.parse()
+        jmnedict_date = parser.tokenizer.created
         sys.stderr.write(f"Created {len(jmnedict_entries)} entries\n")
 
     if args.dictionary.create_jmnedict:
@@ -562,6 +624,8 @@ def main():
             sys.stdout,
             default_index=NAME_INDEX,
             add_entry_info=args.info,
+            output_dir=args.output_dir,
+            date=jmnedict_date,
         )
 
     if args.dictionary.create_combined:
@@ -573,6 +637,8 @@ def main():
             sys.stdout,
             default_index=None,
             add_entry_info=args.info,
+            output_dir=args.output_dir,
+            date=max(filter(None, [jmdict_date, jmnedict_date]), default=None),
         )
 
 

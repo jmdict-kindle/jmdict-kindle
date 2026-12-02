@@ -23,6 +23,7 @@
 #
 
 
+import os
 import sys
 import htmlmin
 
@@ -32,7 +33,7 @@ from html import escape
 from kana import *
 from cover import *
 from pronunciation import format_pronunciations
-from datetime import datetime
+from datetime import date as Date
 
 NAME_ENTRY, VOCAB_ENTRY = range(2)
 NAME_INDEX, VOCAB_INDEX = range(2)
@@ -165,6 +166,8 @@ def write_index(
     respect_re_restr=True,
     default_index=VOCAB_INDEX,
     add_entry_info=True,
+    output_dir=".",
+    date=None,
 ):
     # http://www.mobipocket.com/dev/article.asp?basefolder=prcgen&file=indexing.htm
     # http://kindlegen.s3.amazonaws.com/AmazonKindlePublishingGuidelines.pdf
@@ -189,7 +192,9 @@ def write_index(
                 stream = section_streams[section]
             except KeyError:
                 sections.append(section)
-                filename = f"entry-{dictionary_file_name}-{section}.html"
+                filename = os.path.join(
+                    output_dir, f"entry-{dictionary_file_name}-{section}.html"
+                )
                 stream = open(filename, "wt", encoding="UTF-8")
                 section_streams[section] = stream
                 write_index_header(stream)
@@ -303,14 +308,16 @@ def write_index(
         stream.close()
 
     # create cover
-    createCover(dictionary_name, title, 768, 1024)
+    createCover(dictionary_name, title, 768, 1024, output_dir)
 
     # minify html
     minifier = htmlmin.Minifier(remove_empty_space=True)
     for i in range(len(sections)):
         section = sections[i]
         with open(
-            f"entry-{dictionary_file_name}-{section}.html", "r+", encoding="UTF-8"
+            os.path.join(output_dir, f"entry-{dictionary_file_name}-{section}.html"),
+            "r+",
+            encoding="UTF-8",
         ) as f:
             content = f.read()
             content = minifier.minify(content)
@@ -319,7 +326,9 @@ def write_index(
             f.truncate()
 
     # Write the OPF
-    stream = open(f"{dictionary_file_name}.opf", "wt", encoding="UTF-8")
+    stream = open(
+        os.path.join(output_dir, f"{dictionary_file_name}.opf"), "wt", encoding="UTF-8"
+    )
     stream.write('<?xml version="1.0" encoding="utf-8"?>\n')
     stream.write('<package unique-identifier="uid">\n')
     stream.write("  <metadata>\n")
@@ -332,7 +341,10 @@ def write_index(
     stream.write(
         "      <dc:Creator>Electronic Dictionary Research &amp; Development Group</dc:Creator>\n"
     )
-    stream.write(f"      <dc:Date>{datetime.now().strftime('%Y-%m-%d')}</dc:Date>\n")
+    # The date of the source data, in YYYY-MM-DD form, or else today's.
+    if date is None:
+        date = Date.today().isoformat()
+    stream.write(f"      <dc:Date>{date}</dc:Date>\n")
     stream.write(
         "      <dc:Copyrights>2013 Electronic Dictionary Research &amp; Development Group</dc:Copyrights>\n"
     )
