@@ -41,9 +41,11 @@ on Kindle Fire or the Kindle apps (see the README).
 - See [Building from source](README.md#building-from-source) for the
   requirements and `make` targets. [AGENTS.md](AGENTS.md) gives an overview of
   the code.
-- For quick iterations, run `make jmdict.opf`, which skips the slow `kindlegen`
-  step, and lower `MAX_ENTRIES` in `jmdict.py` to parse only part of the
-  dictionary.
+- Run `make test` (needs [pytest](https://pytest.org/)). It builds all three
+  dictionaries from the small excerpts in `tests/data` in about a second.
+- For quick iterations on the full data, run `make jmdict.opf`, which skips the
+  slow `kindlegen` step. To parse only part of the dictionary, run
+  `python3 jmdict.py --max-entries N` (see `--help`).
 - Check your change for regressions: build the `entry-*.html` files before and
   after it, pretty-print them with
   `sed -f entry-pretty-print.sed entry-<dict>-<section>.html` (needs GNU sed),

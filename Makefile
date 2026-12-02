@@ -97,10 +97,13 @@ combined.opf: JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2 
 %.mobi: %.opf kindlegen
 	$(KINDLEGEN) $< -c$(COMPRESSION) -verbose -dont_append_source -o $@
 
+test:
+	$(PYTHON3) -m pytest tests
+
 clean:
 	rm -rf *.opf entry-*.html *cover.jpg *.tar.bz2 *.gz *.csv *cover.png *.tmp *.zip cache
 
 clean_all: clean
 	rm -rf *.mobi
 
-.PHONY: all clean
+.PHONY: all test clean
