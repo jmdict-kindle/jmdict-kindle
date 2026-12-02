@@ -2,7 +2,6 @@
 import tarfile
 import sys
 import csv
-import linecache
 import re
 
 from dictionary import *
@@ -19,16 +18,26 @@ class ExampleSentences:
     def __init__(self, indices_tar, sentences_tar, entries, extract_dir="."):
         extract(indices_tar, extract_dir)
         extract(sentences_tar, extract_dir)
-        csv_file = open(os.path.join(extract_dir, "jpn_indices.csv"), encoding="utf-8")
-        self.__jpn_indices = csv.reader(csv_file, delimiter="\t")
+        with open(
+            os.path.join(extract_dir, "jpn_indices.csv"), encoding="utf-8"
+        ) as csv_file:
+            self.__jpn_indices = list(csv.reader(csv_file, delimiter="\t"))
 
-        self.__sentences_csv = os.path.join(extract_dir, "sentences.csv")
-        sentences_file = open(self.__sentences_csv, encoding="utf-8")
-        for self.sentences_count, l in enumerate(sentences_file):
-            pass
-
-        self.sentences_count += 1
-        sentences_file.close()
+        # Keep only the sentences that the indices refer to: the whole file
+        # has millions, in all languages.
+        ids = set()
+        for jpn_index in self.__jpn_indices:
+            ids.add(int(jpn_index[0]))
+            ids.add(int(jpn_index[1]))
+        self.__sentences = {}
+        with open(
+            os.path.join(extract_dir, "sentences.csv"), encoding="utf-8"
+        ) as sentences_file:
+            for line in sentences_file:
+                columns = line.split("\t")
+                id = int(columns[0])
+                if id in ids:
+                    self.__sentences[id] = columns[2].replace("\n", "")
 
         self.__entry_dictionary = {}
         for entry in entries:
@@ -39,48 +48,8 @@ class ExampleSentences:
                     else:
                         self.__entry_dictionary[ortho.value] = [entry]
 
-    # function to find the correct sentence corresponding to the sentence id, since lines and ids do not match
     def __findSentence(self, id):
-        if id > self.sentences_count:
-            current_line = self.sentences_count
-        else:
-            current_line = id
-
-        line = linecache.getline(self.__sentences_csv, current_line)
-        columns = line.split("\t")
-        columns[0] = int(columns[0])
-        old_distance = abs(columns[0] - id)
-
-        while columns[0] != id:
-            assert columns[0] >= current_line, "The sentence list is not ordered"
-            current_line = current_line - (columns[0] - id)
-            line = linecache.getline(self.__sentences_csv, current_line)
-            columns = line.split("\t")
-            columns[0] = int(columns[0])
-
-            new_distance = abs(columns[0] - id)
-            if new_distance < old_distance:
-                old_distance = new_distance
-            else:  # if it is stuck try linear search from that point on
-                if columns[0] > id:
-                    while columns[0] > id:
-                        current_line -= 1
-                        line = linecache.getline(self.__sentences_csv, current_line)
-                        columns = line.split("\t")
-                        columns[0] = int(columns[0])
-                elif columns[0] < id:
-                    while columns[0] < id:
-                        current_line += 1
-                        line = linecache.getline(self.__sentences_csv, current_line)
-                        columns = line.split("\t")
-                        columns[0] = int(columns[0])
-                break
-        if columns[0] == id:
-            # remove linebreak
-            columns[2] = columns[2].replace("\n", "")
-            return columns[2]
-        else:
-            return None
+        return self.__sentences.get(id)
 
     def addExamples(self, good_only, max_sentences):
 
