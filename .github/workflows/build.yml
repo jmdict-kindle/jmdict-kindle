@@ -28,8 +28,19 @@ jobs:
           src: "."
           version: "26.10.1"
 
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: apt-install
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -qq -y --no-install-recommends python3-cairo python3-pil python3-htmlmin python3-pytest
+    - name: test
+      run: make test PYTHON3=/usr/bin/python3
+
   build:
-    needs: black
+    needs: [black, test]
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
