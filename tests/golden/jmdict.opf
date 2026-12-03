@@ -13,7 +13,7 @@
       <output encoding="UTF-8" flatten-dynamic-dir="yes"/>
       <DictionaryInLanguage>ja</DictionaryInLanguage>
       <DictionaryOutLanguage>en</DictionaryOutLanguage>
-  <DictionaryOutLanguage>v</DictionaryOutLanguage>
+      <DefaultLookupIndex>v</DefaultLookupIndex>
     </x-metadata>
   </metadata>
   <manifest>

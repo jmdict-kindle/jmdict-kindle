@@ -351,10 +351,12 @@ def write_index(
         stream.write('      <output encoding="UTF-8" flatten-dynamic-dir="yes"/>\n')
         stream.write("      <DictionaryInLanguage>ja</DictionaryInLanguage>\n")
         stream.write("      <DictionaryOutLanguage>en</DictionaryOutLanguage>\n")
+        # The index that opens first on lookup, named by the entries' name
+        # attribute.
         if default_index == VOCAB_INDEX:
-            stream.write("  <DictionaryOutLanguage>v</DictionaryOutLanguage>\n")
+            stream.write("      <DefaultLookupIndex>v</DefaultLookupIndex>\n")
         elif default_index == NAME_INDEX:
-            stream.write("  <DictionaryOutLanguage>n</DictionaryOutLanguage>\n")
+            stream.write("      <DefaultLookupIndex>n</DefaultLookupIndex>\n")
         stream.write("    </x-metadata>\n")
         stream.write("  </metadata>\n")
         stream.write("  <manifest>\n")
