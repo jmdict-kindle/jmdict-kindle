@@ -144,7 +144,7 @@ class XmlTokenizer:
                 if e.code == 3:
                     pass
                 else:
-                    raise e
+                    raise
         if self.index >= len(self.tokens):
             line, column = self.pos()
             token = XmlToken(XML_EOF, None, None, line, column)
@@ -229,7 +229,8 @@ class JMdictParser(XmlParser):
     # http://www.csse.monash.edu.au/~jwb/jmdict_dtd_h.html
 
     def __init__(self, filename, max_entries=None):
-        XmlParser.__init__(self, gzip.open(filename, "rb"))
+        # Read as parsing goes, so it stays open as long as the parser.
+        XmlParser.__init__(self, gzip.open(filename, "rb"))  # noqa: SIM115
         # Limit the number of entries, for quick experiments.
         self.max_entries = max_entries
 

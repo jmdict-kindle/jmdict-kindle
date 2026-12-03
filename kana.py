@@ -23,7 +23,7 @@
 
 
 # See http://en.wikipedia.org/wiki/Hiragana_(Unicode_block)
-_hiragana_xtab = dict([(_c, None) for _c in range(0x3041, 0x3097)])
+_hiragana_xtab = dict.fromkeys(range(0x3041, 0x3097))
 
 
 def is_hiragana(word):
@@ -32,7 +32,7 @@ def is_hiragana(word):
 
 
 # See http://en.wikipedia.org/wiki/Katakana_(Unicode_block)
-_katakana_xtab = dict([(_c, None) for _c in range(0x30A1, 0x30FD)])
+_katakana_xtab = dict.fromkeys(range(0x30A1, 0x30FD))
 
 
 def is_katakana(word):

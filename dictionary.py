@@ -179,7 +179,8 @@ def write_index(
                 filename = os.path.join(
                     output_dir, f"entry-{dictionary_file_name}-{section}.html"
                 )
-                stream = open(filename, "wt", encoding="UTF-8")
+                # Closed after the last entry, below.
+                stream = open(filename, "wt", encoding="UTF-8")  # noqa: SIM115
                 section_streams[section] = stream
                 write_index_header(stream)
 
@@ -219,10 +220,10 @@ def write_index(
             stream.write(f"<p class=lab>{label}</p>\n")
 
             if len(special_readings.keys()) > 0:
-                for kanji in special_readings:
+                for kanji, kanji_readings in special_readings.items():
                     label = ""
                     readings = []
-                    for reading in special_readings[kanji]:
+                    for reading in kanji_readings:
                         readings.append(format_pronunciations(reading))
                     label = ";".join(readings)
                     label += "【" + escape(kanji, quote=False) + "】"
@@ -318,54 +319,56 @@ def write_index(
     uid = hashlib.sha256(f"{title}\n{date}".encode()).hexdigest()[:16]
 
     # Write the OPF
-    stream = open(
+    with open(
         os.path.join(output_dir, f"{dictionary_file_name}.opf"), "wt", encoding="UTF-8"
-    )
-    stream.write('<?xml version="1.0" encoding="utf-8"?>\n')
-    stream.write('<package unique-identifier="uid">\n')
-    stream.write("  <metadata>\n")
-    stream.write('    <dc-metadata xmlns:dc="http://purl.org/metadata/dublin_core">\n')
-    stream.write(f'      <dc:Identifier id="uid">{uid}</dc:Identifier>\n')
-    stream.write(f"      <dc:Title><h2>{title}</h2></dc:Title>\n")
-    stream.write("      <dc:Language>ja</dc:Language>\n")
-    stream.write(
-        "      <dc:Creator>Electronic Dictionary Research &amp; Development Group</dc:Creator>\n"
-    )
-    stream.write(f"      <dc:Date>{date}</dc:Date>\n")
-    stream.write(
-        "      <dc:Copyrights>2013 Electronic Dictionary Research &amp; Development Group</dc:Copyrights>\n"
-    )
-    stream.write("    </dc-metadata>\n")
-    stream.write("    <x-metadata>\n")
-    stream.write('      <output encoding="UTF-8" flatten-dynamic-dir="yes"/>\n')
-    stream.write("      <DictionaryInLanguage>ja</DictionaryInLanguage>\n")
-    stream.write("      <DictionaryOutLanguage>en</DictionaryOutLanguage>\n")
-    if default_index == VOCAB_INDEX:
-        stream.write("  <DictionaryOutLanguage>v</DictionaryOutLanguage>\n")
-    elif default_index == NAME_INDEX:
-        stream.write("  <DictionaryOutLanguage>n</DictionaryOutLanguage>\n")
-    stream.write("    </x-metadata>\n")
-    stream.write("  </metadata>\n")
-    stream.write("  <manifest>\n")
-    stream.write(
-        f'    <item id="cover" href="{dictionary_file_name}-cover.jpg" media-type="image/jpeg" properties="cover-image"/>\n'
-    )
-    stream.write('    <item id="css" href="style.css" media-type="text/css"/>\n')
-    stream.write(
-        f'    <item id="frontmatter" href="{dictionary_file_name}-frontmatter.html" media-type="text/x-oeb1-document"/>\n'
-    )
-    for i in range(len(sections)):
-        section = sections[i]
+    ) as stream:
+        stream.write('<?xml version="1.0" encoding="utf-8"?>\n')
+        stream.write('<package unique-identifier="uid">\n')
+        stream.write("  <metadata>\n")
         stream.write(
-            f'    <item id="entry-{i}" href="entry-{dictionary_file_name}-{escape(section, quote=True)}.html" media-type="text/x-oeb1-document"/>\n'
+            '    <dc-metadata xmlns:dc="http://purl.org/metadata/dublin_core">\n'
         )
-    stream.write("  </manifest>\n")
-    stream.write("\n")
-    stream.write("  <spine>\n")
-    stream.write('    <itemref idref="frontmatter"/>\n')
-    for i in range(len(sections)):
-        stream.write(f'    <itemref idref="entry-{i}"/>\n')
-    stream.write("  </spine>\n")
-    stream.write("  <tours/>\n")
-    stream.write("  <guide/>\n")
-    stream.write("</package>\n")
+        stream.write(f'      <dc:Identifier id="uid">{uid}</dc:Identifier>\n')
+        stream.write(f"      <dc:Title><h2>{title}</h2></dc:Title>\n")
+        stream.write("      <dc:Language>ja</dc:Language>\n")
+        stream.write(
+            "      <dc:Creator>Electronic Dictionary Research &amp; Development Group</dc:Creator>\n"
+        )
+        stream.write(f"      <dc:Date>{date}</dc:Date>\n")
+        stream.write(
+            "      <dc:Copyrights>2013 Electronic Dictionary Research &amp; Development Group</dc:Copyrights>\n"
+        )
+        stream.write("    </dc-metadata>\n")
+        stream.write("    <x-metadata>\n")
+        stream.write('      <output encoding="UTF-8" flatten-dynamic-dir="yes"/>\n')
+        stream.write("      <DictionaryInLanguage>ja</DictionaryInLanguage>\n")
+        stream.write("      <DictionaryOutLanguage>en</DictionaryOutLanguage>\n")
+        if default_index == VOCAB_INDEX:
+            stream.write("  <DictionaryOutLanguage>v</DictionaryOutLanguage>\n")
+        elif default_index == NAME_INDEX:
+            stream.write("  <DictionaryOutLanguage>n</DictionaryOutLanguage>\n")
+        stream.write("    </x-metadata>\n")
+        stream.write("  </metadata>\n")
+        stream.write("  <manifest>\n")
+        stream.write(
+            f'    <item id="cover" href="{dictionary_file_name}-cover.jpg" media-type="image/jpeg" properties="cover-image"/>\n'
+        )
+        stream.write('    <item id="css" href="style.css" media-type="text/css"/>\n')
+        stream.write(
+            f'    <item id="frontmatter" href="{dictionary_file_name}-frontmatter.html" media-type="text/x-oeb1-document"/>\n'
+        )
+        for i in range(len(sections)):
+            section = sections[i]
+            stream.write(
+                f'    <item id="entry-{i}" href="entry-{dictionary_file_name}-{escape(section, quote=True)}.html" media-type="text/x-oeb1-document"/>\n'
+            )
+        stream.write("  </manifest>\n")
+        stream.write("\n")
+        stream.write("  <spine>\n")
+        stream.write('    <itemref idref="frontmatter"/>\n')
+        for i in range(len(sections)):
+            stream.write(f'    <itemref idref="entry-{i}"/>\n')
+        stream.write("  </spine>\n")
+        stream.write("  <tours/>\n")
+        stream.write("  <guide/>\n")
+        stream.write("</package>\n")

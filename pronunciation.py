@@ -90,13 +90,13 @@ class Pronunciation:
                             or "形動" in accent
                             or "感" in accent
                         ):
-                            raise Exception(f"unknown word type for: {accent}")
+                            raise ValueError(f"unknown word type for: {accent}")
                     elif priority < 1:  # by default use first without qualifier
                         used_accent = accent
                         priority = 1
 
                 if priority == -1:
-                    raise Exception(
+                    raise ValueError(
                         f"no accent selected for {row['kanjiexpr']} {row['midashigo']} {row['accent']}"
                     )
 
@@ -119,21 +119,21 @@ class Pronunciation:
                     if row["midashigo"][i] in sound_changer:
                         falling_accent_position += 1
                     i += 1
-                if kana_count > falling_accent_position:
-                    if (
-                        row["midashigo"][falling_accent_position] in sound_changer
-                        or row["midashigo"][falling_accent_position] == "ー"
-                    ):  # if position after falling_accent_position is as small kana. Not +1 because array starts at 0
-                        falling_accent_position += 1
+                # If the position after falling_accent_position is a small
+                # kana. Not +1 because array starts at 0.
+                if kana_count > falling_accent_position and (
+                    row["midashigo"][falling_accent_position] in sound_changer
+                    or row["midashigo"][falling_accent_position] == "ー"
+                ):
+                    falling_accent_position += 1
 
                 ac = ""
                 # create actual pronunciation string
 
                 # check if the first sound consist of 2 characters
                 first_sound_character_count = 1
-                if kana_count > 1:
-                    if row["midashigo"][1] in sound_changer:
-                        first_sound_character_count = 2
+                if kana_count > 1 and row["midashigo"][1] in sound_changer:
+                    first_sound_character_count = 2
 
                 # leading zeroes do not have to be included but can
                 # for more details on pitch accent see https://en.wikipedia.org/wiki/Japanese_pitch_accent
@@ -228,16 +228,7 @@ def format_pronunciations(reading):
                 # e.g. "20" would result in ['2', '']
                 nasal[-1] = nasal[-1] * 10
 
-    # Get the no pronounce positions
-    nopron = []
-    if reading.pronunciation["nopronouncepos"]:
-        positions = reading.pronunciation["nopronouncepos"].split("0")
-        for p in positions:
-            if p:
-                nopron.append(int(p))
-            if not p:
-                # e.g. "20" would result in ['2', '']
-                nopron[-1] = nopron[-1] * 10
+    # The nopronouncepos positions (devoiced sounds) are not shown.
 
     outstr = ""
     if int(accent[0]) > 0:
@@ -262,9 +253,6 @@ def format_pronunciations(reading):
                 state = HIGH_STATE
 
         outstr = outstr + escape(txt[i], quote=False)
-        if (i + 1) in nopron:
-            # outstr = outstr + "</span>" dont know what to do here
-            outstr = outstr
         if (i + 1) in nasal:
             outstr = outstr + '<span class="nas">&#176;</span>'
         if a == 2:

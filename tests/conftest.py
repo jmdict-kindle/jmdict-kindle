@@ -31,9 +31,11 @@ def output(tmp_path_factory):
         ("JMdict_e.xml", "JMdict_e.gz"),
         ("JMnedict.xml", "JMnedict.xml.gz"),
     ):
-        with open(os.path.join(DATA, name), "rb") as src:
-            with gzip.open(inputs / packed, "wb") as dst:
-                dst.write(src.read())
+        with (
+            open(os.path.join(DATA, name), "rb") as src,
+            gzip.open(inputs / packed, "wb") as dst,
+        ):
+            dst.write(src.read())
     for name in ("sentences.csv", "jpn_indices.csv"):
         with tarfile.open(inputs / (name[: -len(".csv")] + ".tar.bz2"), "w:bz2") as tar:
             tar.add(os.path.join(DATA, name), arcname=name)

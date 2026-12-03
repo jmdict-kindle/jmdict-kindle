@@ -33,7 +33,6 @@ from PIL import Image
 def createCover(title, name, width, height, output_dir="."):
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, width, height)
     ctx = cairo.Context(surface)
-    ctx.scale
     ctx.set_source_rgb(0.75, 0.75, 0.75)
     ctx.rectangle(0, 0, width, height)
     ctx.fill()
@@ -62,7 +61,7 @@ def createCover(title, name, width, height, output_dir="."):
 
 # draw centered text
 def draw_text(ctx, x, y, t):
-    x_bearing, y_bearing, width, height, x_advance, y_advance = ctx.text_extents(t)
+    _, _, width, height, _, _ = ctx.text_extents(t)
 
     x -= 0.5 * width
     y -= 0.5 * height
