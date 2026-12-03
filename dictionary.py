@@ -152,6 +152,7 @@ def write_index(
     add_entry_info=True,
     output_dir=".",
     date=None,
+    cover_name=None,
 ):
     # http://www.mobipocket.com/dev/article.asp?basefolder=prcgen&file=indexing.htm
     # http://kindlegen.s3.amazonaws.com/AmazonKindlePublishingGuidelines.pdf
@@ -294,7 +295,7 @@ def write_index(
 
     # create cover
     createCover(
-        dictionary_name,
+        cover_name or dictionary_name,
         title,
         dictionary_file_name,
         768,

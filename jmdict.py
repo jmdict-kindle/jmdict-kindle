@@ -608,6 +608,7 @@ def main(argv=None):
             add_entry_info=args.info,
             output_dir=args.output_dir,
             date=jmdict_date,
+            cover_name="JMdict",
         )
 
     if args.dictionary.create_jmnedict or args.dictionary.create_combined:
@@ -628,6 +629,7 @@ def main(argv=None):
             add_entry_info=args.info,
             output_dir=args.output_dir,
             date=jmnedict_date,
+            cover_name="JMnedict",
         )
 
     if args.dictionary.create_combined:
@@ -641,6 +643,7 @@ def main(argv=None):
             add_entry_info=args.info,
             output_dir=args.output_dir,
             date=max(filter(None, [jmdict_date, jmnedict_date]), default=None),
+            cover_name="JMdict and JMnedict",
         )
 
 
