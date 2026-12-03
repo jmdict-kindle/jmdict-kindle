@@ -14,7 +14,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "black>=26,<27",
+    "pre-commit",
     "pytest",
     "pytest-cov",
 ]
@@ -33,6 +33,5 @@ source = ["."]
 # The fixture generator needs the full downloads, so the tests don't run it.
 omit = ["tests/*"]
 
-[tool.black]
+[tool.ruff]
 line-length = 88
-required-version = '26'

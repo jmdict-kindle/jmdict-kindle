@@ -58,8 +58,10 @@ on Kindle Fire or the Kindle apps (see the README).
   before and after it, pretty-print them with
   `sed -f entry-pretty-print.sed entry-<dict>-<section>.html` (needs GNU sed),
   and compare.
-- Format the Python code with [black](https://pypi.org/project/black/) 26
-  (`black .`). The CI fails otherwise.
+- Run the checks with [pre-commit](https://pre-commit.com/)
+  (`pre-commit run --all-files`, or `pre-commit install` once to run them on
+  every commit). They format the Python code with ruff, among other things.
+  The CI fails otherwise.
 - Keep each pull request to one change, and say what it changes, why, and how
   you checked it.
 

@@ -1,0 +1,7 @@
+# Run `pre-commit install` once to run these checks on every commit, or
+# `pre-commit run --all-files` to run them by hand. CI runs them too.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-format
