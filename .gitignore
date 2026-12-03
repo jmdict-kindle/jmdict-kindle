@@ -18,6 +18,9 @@ __pycache__/
 /.coverage
 /coverage.xml
 /htmlcov
+# Not committed: CI tests the latest dependencies.
+/uv.lock
+/.venv
 # Local agent instructions and settings (AGENTS.md is the shared, committed file)
 /CLAUDE.md
 /CLAUDE.local.md

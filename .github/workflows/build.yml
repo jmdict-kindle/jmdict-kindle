@@ -51,8 +51,26 @@ jobs:
         files: coverage.xml
         disable_search: true
 
+  # The oldest and newest supported Python, with the latest dependencies
+  # from PyPI.
+  test-python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+    - uses: actions/checkout@v7
+    - name: apt-install
+      # Headers to build pycairo, which has no Linux wheels.
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -qq -y --no-install-recommends libcairo2-dev pkg-config
+    - uses: astral-sh/setup-uv@v10.4.1  # No major-version tags since v8.
+    - name: test
+      run: uv run --python ${{ matrix.python }} make test PYTHON3=python
+
   build:
-    needs: [pre-commit, test]
+    needs: [pre-commit, test, test-python]
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
