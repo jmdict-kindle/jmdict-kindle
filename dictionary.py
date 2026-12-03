@@ -105,20 +105,6 @@ class Entry:
 
         return initial
 
-    def remove(self, reading):
-        assert isinstance(reading, str)
-        for i in range(len(self.orthos)):
-            ortho = self.orthos[i]
-            if ortho.value == reading:
-                self.orthos.pop(i)
-                return
-            else:
-                for inflgrp_name, inflgrp_values in list(ortho.inflgrps.items()):
-                    if reading in inflgrp_values:
-                        inflgrp_values.discard(reading)
-                        if not inflgrp:
-                            del ortho.inflgrps[inflgrp_name]
-
 
 def write_index_header(stream):
     stream.write("<!DOCTYPE html>\n")
