@@ -5,7 +5,7 @@
 *.txt
 *cover.jpg
 *cover.png
-*.opf
+/*.opf
 /*.csv
 *.tar.bz2
 *.tmp

@@ -50,8 +50,12 @@ on Kindle Fire or the Kindle apps (see the README).
 - For quick iterations on the full data, run `make jmdict.opf`, which skips the
   slow `kindlegen` step. To parse only part of the dictionary, run
   `python3 jmdict.py --max-entries N` (see `--help`).
-- Check your change for regressions: build the `entry-*.html` files before and
-  after it, pretty-print them with
+- If your change is meant to change the generated dictionaries, the golden-file
+  test fails and shows the difference. Check that it is what you meant, then
+  run `pytest --update-golden` and commit the files in `tests/golden` with your
+  change.
+- To check your change against the full data: build the `entry-*.html` files
+  before and after it, pretty-print them with
   `sed -f entry-pretty-print.sed entry-<dict>-<section>.html` (needs GNU sed),
   and compare.
 - Format the Python code with [black](https://pypi.org/project/black/) 26

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package unique-identifier="uid">
+  <metadata>
+    <dc-metadata xmlns:dc="http://purl.org/metadata/dublin_core">
+      <dc:Identifier id="uid">...</dc:Identifier>
+      <dc:Title><h2>JMdict Japanese-English Dictionary and JMnedict Japanese Names</h2></dc:Title>
+      <dc:Language>ja</dc:Language>
+      <dc:Creator>Electronic Dictionary Research &amp; Development Group</dc:Creator>
+      <dc:Date>2026-12-02</dc:Date>
+      <dc:Copyrights>2013 Electronic Dictionary Research &amp; Development Group</dc:Copyrights>
+    </dc-metadata>
+    <x-metadata>
+      <output encoding="UTF-8" flatten-dynamic-dir="yes"/>
+      <DictionaryInLanguage>ja</DictionaryInLanguage>
+      <DictionaryOutLanguage>en</DictionaryOutLanguage>
+    </x-metadata>
+  </metadata>
+  <manifest>
+    <item id="cover" href="combined-cover.jpg" media-type="image/jpeg" properties="cover-image"/>
+    <item id="css" href="style.css" media-type="text/css"/>
+    <item id="frontmatter" href="combined-frontmatter.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-0" href="entry-combined-あ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-1" href="entry-combined-い.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-2" href="entry-combined-え.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-3" href="entry-combined-お.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-4" href="entry-combined-か.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-5" href="entry-combined-が.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-6" href="entry-combined-き.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-7" href="entry-combined-きょ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-8" href="entry-combined-く.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-9" href="entry-combined-し.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-10" href="entry-combined-す.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-11" href="entry-combined-そ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-12" href="entry-combined-た.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-13" href="entry-combined-と.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-14" href="entry-combined-に.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-15" href="entry-combined-は.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-16" href="entry-combined-べ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-17" href="entry-combined-ほ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-18" href="entry-combined-ま.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-19" href="entry-combined-よ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-20" href="entry-combined-コ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-21" href="entry-combined-テ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-22" href="entry-combined-ジョ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-23" href="entry-combined-ト.html" media-type="text/x-oeb1-document"/>
+  </manifest>
+
+  <spine>
+    <itemref idref="frontmatter"/>
+    <itemref idref="entry-0"/>
+    <itemref idref="entry-1"/>
+    <itemref idref="entry-2"/>
+    <itemref idref="entry-3"/>
+    <itemref idref="entry-4"/>
+    <itemref idref="entry-5"/>
+    <itemref idref="entry-6"/>
+    <itemref idref="entry-7"/>
+    <itemref idref="entry-8"/>
+    <itemref idref="entry-9"/>
+    <itemref idref="entry-10"/>
+    <itemref idref="entry-11"/>
+    <itemref idref="entry-12"/>
+    <itemref idref="entry-13"/>
+    <itemref idref="entry-14"/>
+    <itemref idref="entry-15"/>
+    <itemref idref="entry-16"/>
+    <itemref idref="entry-17"/>
+    <itemref idref="entry-18"/>
+    <itemref idref="entry-19"/>
+    <itemref idref="entry-20"/>
+    <itemref idref="entry-21"/>
+    <itemref idref="entry-22"/>
+    <itemref idref="entry-23"/>
+  </spine>
+  <tours/>
+  <guide/>
+</package>

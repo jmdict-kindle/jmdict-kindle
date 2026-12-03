@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package unique-identifier="uid">
+  <metadata>
+    <dc-metadata xmlns:dc="http://purl.org/metadata/dublin_core">
+      <dc:Identifier id="uid">...</dc:Identifier>
+      <dc:Title><h2>JMdict Japanese-English Dictionary</h2></dc:Title>
+      <dc:Language>ja</dc:Language>
+      <dc:Creator>Electronic Dictionary Research &amp; Development Group</dc:Creator>
+      <dc:Date>2026-12-02</dc:Date>
+      <dc:Copyrights>2013 Electronic Dictionary Research &amp; Development Group</dc:Copyrights>
+    </dc-metadata>
+    <x-metadata>
+      <output encoding="UTF-8" flatten-dynamic-dir="yes"/>
+      <DictionaryInLanguage>ja</DictionaryInLanguage>
+      <DictionaryOutLanguage>en</DictionaryOutLanguage>
+  <DictionaryOutLanguage>v</DictionaryOutLanguage>
+    </x-metadata>
+  </metadata>
+  <manifest>
+    <item id="cover" href="jmdict-cover.jpg" media-type="image/jpeg" properties="cover-image"/>
+    <item id="css" href="style.css" media-type="text/css"/>
+    <item id="frontmatter" href="jmdict-frontmatter.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-0" href="entry-jmdict-あ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-1" href="entry-jmdict-い.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-2" href="entry-jmdict-え.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-3" href="entry-jmdict-お.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-4" href="entry-jmdict-か.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-5" href="entry-jmdict-が.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-6" href="entry-jmdict-き.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-7" href="entry-jmdict-きょ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-8" href="entry-jmdict-く.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-9" href="entry-jmdict-し.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-10" href="entry-jmdict-す.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-11" href="entry-jmdict-そ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-12" href="entry-jmdict-た.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-13" href="entry-jmdict-と.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-14" href="entry-jmdict-に.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-15" href="entry-jmdict-は.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-16" href="entry-jmdict-べ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-17" href="entry-jmdict-ほ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-18" href="entry-jmdict-ま.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-19" href="entry-jmdict-よ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-20" href="entry-jmdict-コ.html" media-type="text/x-oeb1-document"/>
+    <item id="entry-21" href="entry-jmdict-テ.html" media-type="text/x-oeb1-document"/>
+  </manifest>
+
+  <spine>
+    <itemref idref="frontmatter"/>
+    <itemref idref="entry-0"/>
+    <itemref idref="entry-1"/>
+    <itemref idref="entry-2"/>
+    <itemref idref="entry-3"/>
+    <itemref idref="entry-4"/>
+    <itemref idref="entry-5"/>
+    <itemref idref="entry-6"/>
+    <itemref idref="entry-7"/>
+    <itemref idref="entry-8"/>
+    <itemref idref="entry-9"/>
+    <itemref idref="entry-10"/>
+    <itemref idref="entry-11"/>
+    <itemref idref="entry-12"/>
+    <itemref idref="entry-13"/>
+    <itemref idref="entry-14"/>
+    <itemref idref="entry-15"/>
+    <itemref idref="entry-16"/>
+    <itemref idref="entry-17"/>
+    <itemref idref="entry-18"/>
+    <itemref idref="entry-19"/>
+    <itemref idref="entry-20"/>
+    <itemref idref="entry-21"/>
+  </spine>
+  <tours/>
+  <guide/>
+</package>
