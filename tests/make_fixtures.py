@@ -44,10 +44,15 @@ JMDICT_HEADWORDS = [
     "下さる",  # v5aru
     "来る",  # vk
     "為る",  # vs-i
+    "愛する",  # vs-s
+    "演ずる",  # vz
+    "呉れる",  # v1-s
+    "居らっしゃる",  # v5aru
     "勉強",  # n, vs
     # adjectives
     "高い",  # adj-i
-    "良い",  # adj-ix
+    "良い",  # adj-i
+    "気持ちいい",  # adj-ix
     "静か",  # adj-na
     # katakana and kana-only words
     "テレビ",

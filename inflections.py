@@ -50,10 +50,17 @@ def inflect(dict_form, pos):
 
     infl = {}
 
-    if pos == "adj-i":
-        _check(dict_form, pos, "い", "ぃ", "ー")
-
-        radical = dict_form[:-1]
+    if pos in ("adj-i", "adj-ix"):
+        if pos == "adj-ix":
+            # いい and its compounds conjugate on よ (よかった).
+            _check(dict_form, pos, "いい", "良い", "よい", "好い", "善い")
+            if dict_form.endswith("いい"):
+                radical = dict_form[:-2] + "よ"
+            else:
+                radical = dict_form[:-1]
+        else:
+            _check(dict_form, pos, "い", "ぃ", "ー")
+            radical = dict_form[:-1]
 
         infl["nominal"] = radical + "く"
         infl["past"] = radical + "かった"
@@ -66,7 +73,7 @@ def inflect(dict_form, pos):
 
         return infl
 
-    elif pos == "v1":
+    elif pos in ("v1", "v1-s"):
         # ichidan
 
         _check(dict_form, pos, "る")
@@ -81,8 +88,47 @@ def inflect(dict_form, pos):
         infl["provisional-conditional"] = infl["nominal"] + "れば"
         infl["imperative"] = infl["nominal"] + "ろ"
         infl["volitional"] = infl["nominal"] + "よう"
+        if pos == "v1-s":
+            # くれる: the imperative is くれ.
+            infl["imperative"] = infl["nominal"]
 
-    elif pos in ("v5b", "v5g", "v5k", "v5m", "v5n", "v5r", "v5s", "v5t", "v5u"):
+    elif pos == "v5r-i":
+        # ある: a godan る verb whose negative is the plain adjective ない.
+        # Only compounds (ことがある) get negative forms, as plain ない
+        # would take over lookups of ない.
+        _check(dict_form, pos, "る")
+        root = dict_form[:-1]
+        infl["nominal"] = root + "り"
+        infl["past"] = root + "った"
+        infl["participle"] = root + "って"
+        infl["provisional-conditional"] = root + "れば"
+        infl["volitional"] = root + "ろう"
+        infl["conditional"] = infl["past"] + "ら"
+        infl["polite"] = infl["nominal"] + "ます"
+        infl["past-polite"] = infl["nominal"] + "ました"
+        infl["negative-polite"] = infl["nominal"] + "ません"
+        infl["volitional-polite"] = infl["nominal"] + "ましょう"
+        if len(dict_form) > 2 and dict_form[-2:] in ("ある", "有る", "在る"):
+            negative_root = dict_form[:-2]
+            infl["negative"] = negative_root + "ない"
+            infl["negative-past"] = negative_root + "なかった"
+            infl["negative-participle"] = negative_root + "なくて"
+        return infl
+
+    elif pos in (
+        "v5aru",
+        "v5b",
+        "v5g",
+        "v5k",
+        "v5k-s",
+        "v5m",
+        "v5n",
+        "v5r",
+        "v5s",
+        "v5t",
+        "v5u",
+        "v5u-s",
+    ):
         root = ""
 
         if pos == "v5t":
@@ -95,13 +141,18 @@ def inflect(dict_form, pos):
             infl["potential"] = root + "てる"
             infl["volitional"] = root + "とう"
 
-        elif pos == "v5k":
+        elif pos in ("v5k", "v5k-s"):
             _check(dict_form, pos, "く")
             root = dict_form[:-1]
             infl["nominal"] = root + "き"
-            infl["past"] = root + "いた"
+            if pos == "v5k-s":
+                # 行く: 行った, not 行いた
+                infl["past"] = root + "った"
+                infl["participle"] = root + "って"
+            else:
+                infl["past"] = root + "いた"
+                infl["participle"] = root + "いて"
             infl["negative"] = root + "かない"
-            infl["participle"] = root + "いて"
             infl["potential"] = root + "ける"
             infl["volitional"] = root + "こう"
 
@@ -155,7 +206,7 @@ def inflect(dict_form, pos):
             infl["potential"] = root + "める"
             infl["volitional"] = root + "もう"
 
-        elif pos == "v5r":
+        elif pos in ("v5r", "v5aru"):
             _check(dict_form, pos, "る")
             root = dict_form[:-1]
             infl["nominal"] = root + "り"
@@ -165,22 +216,23 @@ def inflect(dict_form, pos):
             infl["potential"] = root + "れる"
             infl["volitional"] = root + "ろう"
 
-        elif pos == "v5u":
+        elif pos in ("v5u", "v5u-s"):
             _check(dict_form, pos, "う")
             root = dict_form[:-1]
             infl["nominal"] = root + "い"
-            infl["past"] = root + "った"
+            if pos == "v5u-s":
+                # 問う: 問うた, not 問った
+                infl["past"] = root + "うた"
+                infl["participle"] = root + "うて"
+            else:
+                infl["past"] = root + "った"
+                infl["participle"] = root + "って"
             infl["negative"] = root + "わない"
-            infl["participle"] = root + "って"
             infl["potential"] = root + "える"
             infl["volitional"] = root + "おう"
 
         else:
             assert False
-            # TODO: v5k-s
-            # TODO: v5r-i
-            # TODO: v5u-s
-            # TODO: v5z
 
         _check(infl["negative"], "negative", "ない")
         infl["passive"] = infl["negative"][:-2] + "れる"
@@ -189,6 +241,48 @@ def inflect(dict_form, pos):
         _check(infl["potential"], "potential", "る")
         infl["provisional-conditional"] = infl["potential"][:-1] + "ば"
         infl["imperative"] = infl["potential"][:-1]
+
+        if pos == "v5aru":
+            # 下さる, いらっしゃる: the imperative and the polite forms use
+            # an い stem (下さい, 下さいます).
+            infl["imperative"] = root + "い"
+            infl["polite-aru"] = root + "います"
+            infl["past-polite-aru"] = root + "いました"
+            infl["negative-polite-aru"] = root + "いません"
+
+    elif pos == "vs-s":
+        # 愛する: the stem merges with する, and some forms follow the
+        # godan す verbs (愛さない, 愛せる, 愛そう).
+        _check(dict_form, pos, "する")
+        root = dict_form[:-2]
+        infl["nominal"] = root + "し"
+        infl["past"] = root + "した"
+        infl["negative"] = root + "さない"
+        infl["negative-shi"] = root + "しない"
+        infl["participle"] = root + "して"
+        infl["potential"] = root + "せる"
+        infl["passive"] = root + "される"
+        infl["causative"] = root + "させる"
+        infl["provisional-conditional"] = root + "すれば"
+        infl["imperative"] = root + "せよ"
+        infl["imperative-shiro"] = root + "しろ"
+        infl["volitional"] = root + "そう"
+        infl["volitional-shiyou"] = root + "しよう"
+
+    elif pos == "vz":
+        # 演ずる: conjugates like an ichidan verb on じ (演じる).
+        _check(dict_form, pos, "ずる")
+        root = dict_form[:-2]
+        infl["nominal"] = root + "じ"
+        infl["past"] = root + "じた"
+        infl["negative"] = root + "じない"
+        infl["participle"] = root + "じて"
+        infl["potential"] = root + "じられる"
+        infl["causative"] = root + "じさせる"
+        infl["provisional-conditional"] = root + "ずれば"
+        infl["imperative"] = root + "じろ"
+        infl["imperative-zeyo"] = root + "ぜよ"
+        infl["volitional"] = root + "じよう"
 
     elif pos == "vs-i":
         # suru

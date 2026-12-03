@@ -98,7 +98,7 @@ def find_entry(entries, ortho):
 
 @pytest.mark.parametrize(
     "dictionary,count",
-    [("jmdict", 32), ("jmnedict", 7), ("combined", 39)],
+    [("jmdict", 37), ("jmnedict", 7), ("combined", 44)],
 )
 def test_opf(output, dictionary, count):
     with open(output / f"{dictionary}.opf", encoding="utf-8") as f:
@@ -120,13 +120,6 @@ def test_opf(output, dictionary, count):
     assert len(entries(output, dictionary)) == count
 
 
-# inflections.py doesn't handle these classes yet (see its TODOs), so these
-# verbs get no inflected forms. Strict, so that fixing one fails the test
-# until its mark is removed.
-def unsupported(pos):
-    return pytest.mark.xfail(reason=f"inflections.py doesn't handle {pos}", strict=True)
-
-
 @pytest.mark.parametrize(
     "headword,forms",
     [
@@ -143,10 +136,16 @@ def unsupported(pos):
         ("来る", ["来た", "来ない"]),  # vk
         ("する", ["した", "しない"]),  # vs-i
         ("高い", ["高かった", "高くない"]),  # adj-i
-        pytest.param("行く", ["行った", "行かない"], marks=unsupported("v5k-s")),
-        pytest.param("有る", ["有った"], marks=unsupported("v5r-i")),
-        pytest.param("問う", ["問うた", "問わない"], marks=unsupported("v5u-s")),
-        pytest.param("下さる", ["下さった", "下さい"], marks=unsupported("v5aru")),
+        ("行く", ["行った", "行かない"]),  # v5k-s
+        ("有る", ["有った", "有ります"]),  # v5r-i
+        ("問う", ["問うた", "問わない"]),  # v5u-s
+        ("下さる", ["下さった", "下さい", "下さいます"]),  # v5aru
+        ("いらっしゃる", ["いらっしゃった", "いらっしゃい"]),  # v5aru
+        ("呉れる", ["呉れた", "呉れ"]),  # v1-s
+        ("愛する", ["愛した", "愛さない", "愛しない"]),  # vs-s
+        ("演ずる", ["演じた", "演じない"]),  # vz
+        ("気持ちいい", ["気持ちよかった", "気持ちよくない"]),  # adj-ix
+        ("気持ち良い", ["気持ち良かった"]),  # adj-ix
     ],
 )
 def test_inflections(output, headword, forms):

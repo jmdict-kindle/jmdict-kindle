@@ -521,6 +521,32 @@ various information fields.
 <!-- JMdict created: 2026-12-02 -->
 <JMdict>
 <entry>
+<ent_seq>1000940</ent_seq>
+<k_ele>
+<keb>居らっしゃる</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>いらっしゃる</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<sense>
+<pos>&v5aru;</pos>
+<pos>&vi;</pos>
+<misc>&hon;</misc>
+<gloss>to come</gloss>
+<gloss>to go</gloss>
+<gloss>to be (somewhere)</gloss>
+</sense>
+<sense>
+<pos>&v5aru;</pos>
+<pos>&aux-v;</pos>
+<misc>&hon;</misc>
+<s_inf>after a -te form, or the particle "de"</s_inf>
+<gloss>to be (doing)</gloss>
+</sense>
+</entry>
+<entry>
 <ent_seq>1053350</ent_seq>
 <r_ele>
 <reb>コンピュータ</reb>
@@ -556,6 +582,26 @@ various information fields.
 <gloss>TV program</gloss>
 <gloss>TV programme</gloss>
 <gloss>TV broadcast</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1150450</ent_seq>
+<k_ele>
+<keb>愛する</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf11</ke_pri>
+</k_ele>
+<r_ele>
+<reb>あいする</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf11</re_pri>
+</r_ele>
+<sense>
+<pos>&vs-s;</pos>
+<pos>&vt;</pos>
+<gloss>to love</gloss>
 </sense>
 </entry>
 <entry>
@@ -735,6 +781,41 @@ various information fields.
 <pos>&vi;</pos>
 <gloss>to totter</gloss>
 <gloss>to lose one's balance</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1176790</ent_seq>
+<k_ele>
+<keb>演ずる</keb>
+<ke_pri>ichi1</ke_pri>
+<ke_pri>news1</ke_pri>
+<ke_pri>nf22</ke_pri>
+</k_ele>
+<r_ele>
+<reb>えんずる</reb>
+<re_pri>ichi1</re_pri>
+<re_pri>news1</re_pri>
+<re_pri>nf22</re_pri>
+</r_ele>
+<sense>
+<pos>&vz;</pos>
+<pos>&vt;</pos>
+<xref>演じる・1</xref>
+<gloss>to act (a part)</gloss>
+<gloss>to play (a role)</gloss>
+</sense>
+<sense>
+<pos>&vz;</pos>
+<pos>&vt;</pos>
+<gloss>to perform (a play, etc.)</gloss>
+<gloss>to put on (a production)</gloss>
+</sense>
+<sense>
+<pos>&vz;</pos>
+<pos>&vt;</pos>
+<gloss>to commit (a blunder)</gloss>
+<gloss>to pretend (e.g. to be a good father)</gloss>
+<gloss>to disgrace oneself</gloss>
 </sense>
 </entry>
 <entry>
@@ -977,6 +1058,100 @@ various information fields.
 <field>&baseb;</field>
 <gloss>to get home</gloss>
 <gloss>to get to home plate</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1222230</ent_seq>
+<k_ele>
+<keb>気持ちいい</keb>
+<ke_pri>spec1</ke_pri>
+</k_ele>
+<k_ele>
+<keb>気持ち良い</keb>
+<ke_pri>spec2</ke_pri>
+</k_ele>
+<k_ele>
+<keb>気持ちよい</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<k_ele>
+<keb>気持ち好い</keb>
+<ke_inf>&sK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>きもちいい</reb>
+<re_pri>spec1</re_pri>
+<re_pri>spec2</re_pri>
+</r_ele>
+<r_ele>
+<reb>きもちよい</reb>
+<re_restr>気持ち良い</re_restr>
+</r_ele>
+<sense>
+<pos>&adj-ix;</pos>
+<gloss>pleasant (of a sensation)</gloss>
+<gloss>comfortable</gloss>
+<gloss>nice</gloss>
+</sense>
+<sense>
+<pos>&adj-ix;</pos>
+<gloss>cheerful</gloss>
+<gloss>happy</gloss>
+<gloss>feeling good</gloss>
+</sense>
+<sense>
+<pos>&adj-ix;</pos>
+<gloss>smooth (of function)</gloss>
+<gloss>working well</gloss>
+</sense>
+<sense>
+<pos>&adj-ix;</pos>
+<gloss>agreeable</gloss>
+<gloss>frank</gloss>
+<gloss>open</gloss>
+<gloss>willing</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1269130</ent_seq>
+<k_ele>
+<keb>呉れる</keb>
+<ke_inf>&rK;</ke_inf>
+</k_ele>
+<r_ele>
+<reb>くれる</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<sense>
+<pos>&v1-s;</pos>
+<pos>&vt;</pos>
+<misc>&uk;</misc>
+<s_inf>the receiver is the speaker or someone close to the speaker</s_inf>
+<gloss>to give</gloss>
+<gloss>to let (one) have</gloss>
+</sense>
+<sense>
+<pos>&v1-s;</pos>
+<pos>&vt;</pos>
+<xref>くれてやる</xref>
+<misc>&uk;</misc>
+<s_inf>often as くれてやる; shows mild disdain for the receiver</s_inf>
+<gloss>to give</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<pos>&v1-s;</pos>
+<misc>&uk;</misc>
+<s_inf>after the -te form of a verb</s_inf>
+<gloss>to do for one</gloss>
+<gloss>to take the trouble to do</gloss>
+</sense>
+<sense>
+<pos>&aux-v;</pos>
+<pos>&v1-s;</pos>
+<misc>&uk;</misc>
+<s_inf>after the -te form of a verb</s_inf>
+<gloss>to do to someone's disadvantage</gloss>
 </sense>
 </entry>
 <entry>

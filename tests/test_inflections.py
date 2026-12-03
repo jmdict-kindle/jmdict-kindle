@@ -119,7 +119,105 @@ CASES = [
         },
     ),
     ("vs-i", "勉強為る", {"past": "勉強為た", "negative": "勉強為ない"}),
+    (
+        "adj-ix",
+        "いい",
+        {
+            "past": "よかった",
+            "negative": "よくない",
+            "provisional-conditional": "よければ",
+        },
+    ),
+    ("adj-ix", "気持ち良い", {"past": "気持ち良かった", "participle": "気持ち良くて"}),
+    (
+        "v1-s",
+        "くれる",
+        {"past": "くれた", "negative": "くれない", "imperative": "くれ"},
+    ),
+    (
+        "v5aru",
+        "下さる",
+        {
+            "past": "下さった",
+            "negative": "下さらない",
+            "imperative": "下さい",
+            "polite-aru": "下さいます",
+        },
+    ),
+    (
+        "v5k-s",
+        "行く",
+        {
+            "nominal": "行き",
+            "past": "行った",
+            "participle": "行って",
+            "negative": "行かない",
+            "conditional": "行ったら",
+            "volitional": "行こう",
+        },
+    ),
+    (
+        "v5r-i",
+        "有る",
+        {
+            "past": "有った",
+            "participle": "有って",
+            "polite": "有ります",
+            "negative-polite": "有りません",
+            "negative": None,
+        },
+    ),
+    (
+        "v5r-i",
+        "ことがある",
+        {
+            "past": "ことがあった",
+            "negative": "ことがない",
+            "negative-past": "ことがなかった",
+        },
+    ),
+    (
+        "v5u-s",
+        "問う",
+        {
+            "past": "問うた",
+            "participle": "問うて",
+            "negative": "問わない",
+            "volitional": "問おう",
+        },
+    ),
+    (
+        "vs-s",
+        "愛する",
+        {
+            "past": "愛した",
+            "negative": "愛さない",
+            "negative-shi": "愛しない",
+            "potential": "愛せる",
+            "passive": "愛される",
+            "volitional": "愛そう",
+            "polite": "愛します",
+        },
+    ),
+    (
+        "vz",
+        "演ずる",
+        {
+            "past": "演じた",
+            "negative": "演じない",
+            "potential": "演じられる",
+            "provisional-conditional": "演ずれば",
+            "volitional": "演じよう",
+            "polite": "演じます",
+        },
+    ),
 ]
+
+
+def test_v5r_i_has_no_bare_negative():
+    # A bare ない would take over lookups of the adjective ない.
+    for form in inflect("ある", "v5r-i").values():
+        assert not form.startswith("な")
 
 
 @pytest.mark.parametrize(
