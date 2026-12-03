@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright 2011-2017 Jose Fonseca
 # All Rights Reserved.
@@ -23,19 +22,19 @@
 #
 
 
+import argparse
+import gzip
 import os
 import re
 import sys
-import gzip
 import xml.parsers.expat
-
-from kana import *
-from dictionary import *
-from inflections import *
-from exampleSentences import *
-from pronunciation import Pronunciation
-import argparse
 from types import SimpleNamespace
+
+from dictionary import *
+from exampleSentences import *
+from inflections import *
+from kana import *
+from pronunciation import Pronunciation
 
 XML_ELEMENT_START, XML_ELEMENT_END, XML_CHARACTER_DATA, XML_EOF = range(4)
 
@@ -164,7 +163,7 @@ class XmlTokenMismatch(Exception):
         self.found = found
 
     def __str__(self):
-        return f"{self.found.line}:{self.found.column}: {str(self.expected)} expected, {str(self.found)} found"
+        return f"{self.found.line}:{self.found.column}: {self.expected!s} expected, {self.found!s} found"
 
 
 class XmlParser:
@@ -594,7 +593,7 @@ def main(argv=None):
                 args.output_dir,
             )
             sys.stderr.write(
-                f"Sentences added: {str(examples.addExamples(not args.all_sentences, args.sentences))}\n"
+                f"Sentences added: {examples.addExamples(not args.all_sentences, args.sentences)!s}\n"
             )
 
     if args.dictionary.create_jmdict:

@@ -16,7 +16,6 @@ import os
 import re
 
 import pytest
-
 from conftest import ROOT
 
 GOLDEN = os.path.join(ROOT, "tests", "golden")

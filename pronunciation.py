@@ -1,7 +1,7 @@
 import csv
 import os
-from html import escape
 import sys
+from html import escape
 
 hiragana = (
     "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ"

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright 2014-2017 Jose Fonseca
 # All Rights Reserved.
@@ -25,16 +24,15 @@
 
 import hashlib
 import os
-import sys
-import htmlmin
-
 from collections import namedtuple
+from datetime import date as Date
 from html import escape
 
-from kana import *
+import htmlmin
+
 from cover import *
+from kana import *
 from pronunciation import format_pronunciations
-from datetime import date as Date
 
 NAME_ENTRY, VOCAB_ENTRY = range(2)
 NAME_INDEX, VOCAB_INDEX = range(2)
@@ -87,8 +85,7 @@ class Entry:
         # Return the first hira/kata-kana word
         for ortho in self.orthos:
             reading = ortho.value
-            if reading.startswith("っ"):
-                reading = reading[1:]
+            reading = reading.removeprefix("っ")
             if is_kana(reading[:2]):
                 return reading
 
@@ -277,10 +274,10 @@ def write_index(
                     stream.write("  <idx:infl>\n")
                     iforms = list(inflgrp)
                     iforms.sort()
-                    for iform in iforms:
-                        stream.write(
-                            f'   <idx:iform value="{escape(iform, quote=True)}"/>\n'
-                        )
+                    stream.writelines(
+                        f'   <idx:iform value="{escape(iform, quote=True)}"/>\n'
+                        for iform in iforms
+                    )
                     stream.write("  </idx:infl>\n")
                 stream.write(" </idx:orth>\n")
             else:
@@ -318,7 +315,7 @@ def write_index(
 
     # Unique to the dictionary and the date of its data, and the same on
     # every build of the same data.
-    uid = hashlib.sha256(f"{title}\n{date}".encode("utf-8")).hexdigest()[:16]
+    uid = hashlib.sha256(f"{title}\n{date}".encode()).hexdigest()[:16]
 
     # Write the OPF
     stream = open(

@@ -14,7 +14,6 @@ they point to.
 """
 
 import argparse
-import csv
 import gzip
 import os
 import re

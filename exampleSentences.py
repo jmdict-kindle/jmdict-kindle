@@ -1,8 +1,7 @@
-import os
-import tarfile
-import sys
 import csv
+import os
 import re
+import tarfile
 
 from dictionary import *
 
