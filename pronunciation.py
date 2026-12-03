@@ -183,9 +183,9 @@ class Pronunciation:
                     }
                 else:
                     self.dict[f"{row['kanjiexpr']}-{translation}"]["ac"] = ac
-                    self.dict[f"{row['kanjiexpr']}-{translation}"][
-                        "source"
-                    ] = "accents.tsv"
+                    self.dict[f"{row['kanjiexpr']}-{translation}"]["source"] = (
+                        "accents.tsv"
+                    )
 
     def addPronunciation(self, entries):
         count = 0

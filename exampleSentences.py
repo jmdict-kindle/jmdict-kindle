@@ -1,4 +1,4 @@
-﻿import os
+import os
 import tarfile
 import sys
 import csv
@@ -56,7 +56,6 @@ class ExampleSentences:
         added_sentences = 0
 
         for jpn_index in self.__jpn_indices:
-
             keywords = []
 
             if good_only:
@@ -86,7 +85,6 @@ class ExampleSentences:
                 eng_id = int(jpn_index[1])
 
                 if ja_id > 0 and eng_id > 0:
-
                     japanese_sentence = self.__findSentence(ja_id)
                     english_sentence = self.__findSentence(eng_id)
 
