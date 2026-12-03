@@ -52,7 +52,7 @@ _e-Ink_ Kindle
 There are in total 3 dictionaries:
 
 * `jmdict.mobi`: Contains data from the JMedict database, with additional examples. It does not contain proper names.
-* `jmnedict.mobi`: Contains Japanese proper names from the JMnedict databse.
+* `jmnedict.mobi`: Contains Japanese proper names from the JMnedict database.
 * `combined.mobi`: Contains the data from both of the above dictionaries. _Please note that a lot of features are missing from the combined dictionary (sentences, pronunciation, ...) due to size constraints. Therefore, it is not suggested to use this dictionary_.
 
 To install any of the dictionaries (you can also install all three of them) into your device follow these steps:
@@ -138,7 +138,7 @@ COMPRESSION ?= 1
 # it will not build (exceeds 650MB size limit). The amount is limited to 2 in this makefile for the combined.mobi
 SENTENCES ?= 5
 
-# This flag determines wheter only good and verified sentences are used in the
+# This flag determines whether only good and verified sentences are used in the
 # dictionary. Set it to TRUE if you only want those sentences.
 # It is only used by jmdict.mobi
 # It is ignored bei combined.mobi. There it is always true

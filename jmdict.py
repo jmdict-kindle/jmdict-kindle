@@ -510,7 +510,7 @@ def get_args(argv=None):
         "--all_sentences",
         action="store_true",
         default=False,
-        help="If this flag is set all sentences will be aded to an entry up to the number specified in --sentences. \
+        help="If this flag is set all sentences will be added to an entry up to the number specified in --sentences. \
              If this flag is omitted only good and verified senetences will be added to the dictionaries specified with -d. If -s is 0 this argument has no effect",
     )
     arg_parser.add_argument(
@@ -518,7 +518,7 @@ def get_args(argv=None):
         "--info",
         action="store_true",
         default=False,
-        help="If this flag is set additional entry information wil be added to the dictionaries specified with -d.",
+        help="If this flag is set additional entry information will be added to the dictionaries specified with -d.",
     )
     arg_parser.add_argument(
         "--max-entries",

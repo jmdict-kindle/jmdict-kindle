@@ -7,7 +7,7 @@ COMPRESSION ?= 1
 # it will not build (exceeds 650MB size limit). The amount is limited to 2 in this makefile for the combined.mobi
 SENTENCES ?= 5
 
-# This flag determines wheter only good and verified sentences are used in the
+# This flag determines whether only good and verified sentences are used in the
 # dictionary. Set it to TRUE if you only want those sentences.
 # It is only used by jmdict.mobi
 # It is ignored bei combined.mobi. There it is always true
