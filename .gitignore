@@ -17,6 +17,7 @@ __pycache__/
 /cache
 /.coverage
 /coverage.xml
+/htmlcov
 # Local agent instructions and settings (AGENTS.md is the shared, committed file)
 /CLAUDE.md
 /CLAUDE.local.md

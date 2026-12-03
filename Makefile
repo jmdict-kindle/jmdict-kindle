@@ -100,12 +100,19 @@ combined.opf: JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2 
 test:
 	$(PYTHON3) -m pytest tests
 
-# Needs pytest-cov. Also writes coverage.xml, for CI.
+# Needs pytest-cov. Writes an HTML report to htmlcov/, or coverage.xml for
+# Codecov when running in GitHub Actions.
+ifeq ($(GITHUB_ACTIONS),true)
+COVERAGE_REPORT = xml
+else
+COVERAGE_REPORT = html
+endif
+
 coverage:
-	$(PYTHON3) -m pytest --cov --cov-report=term-missing --cov-report=xml tests
+	$(PYTHON3) -m pytest --cov --cov-report=term-missing --cov-report=$(COVERAGE_REPORT) tests
 
 clean:
-	rm -rf *.opf entry-*.html *cover.jpg *.tar.bz2 *.gz *.csv *cover.png *.tmp *.zip cache .coverage coverage.xml
+	rm -rf *.opf entry-*.html *cover.jpg *.tar.bz2 *.gz *.csv *cover.png *.tmp *.zip cache .coverage coverage.xml htmlcov
 
 clean_all: clean
 	rm -rf *.mobi
