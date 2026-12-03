@@ -60,7 +60,7 @@ on Kindle Fire or the Kindle apps (see the README).
   and compare.
 - Run the checks with [pre-commit](https://pre-commit.com/)
   (`pre-commit run --all-files`, or `pre-commit install` once to run them on
-  every commit). They format the Python code with ruff, among other things.
+  every commit). They lint and format the Python code with ruff, among other things.
   The CI fails otherwise.
 - Keep each pull request to one change, and say what it changes, why, and how
   you checked it.
