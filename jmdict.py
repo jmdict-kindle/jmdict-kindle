@@ -381,11 +381,11 @@ class JMdictParser(XmlParser):
         return data
 
     def remove_orthos_for_uncommon_kanji(self, entries):
-        common_kanjis = []
+        common_kanjis = set()
         for entry in entries:
             for ortho in entry.orthos:
                 if not is_kana(ortho[0]) and ortho[1] == 0:
-                    common_kanjis.append(ortho[0])
+                    common_kanjis.add(ortho[0])
         for entry in entries:
             entry.orthos = [
                 ortho
