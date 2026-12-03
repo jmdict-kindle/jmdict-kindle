@@ -16,6 +16,7 @@ dependencies = [
 dev = [
     "black>=26,<27",
     "pytest",
+    "pytest-cov",
 ]
 
 [tool.uv]
@@ -25,6 +26,12 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+# The fixture generator needs the full downloads, so the tests don't run it.
+omit = ["tests/*"]
 
 [tool.black]
 line-length = 88

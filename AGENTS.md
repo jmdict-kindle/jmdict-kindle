@@ -17,10 +17,10 @@ A build pipeline that turns the JMdict (Japanese–English), JMnedict (Japanese 
 - The date in each `.opf` comes from the `<!-- JMdict created: YYYY-MM-DD -->` comment in the source XML (the later of the two dates for the combined dictionary). The `.opf` identifier comes from Python's string hash, so set `PYTHONHASHSEED` to get the same `.opf` on every run.
 - Dependencies and the supported Python versions (3.11 and 3.12; `htmlmin` breaks on 3.13) are declared in `pyproject.toml`.
 - Formatting: CI fails if the code is not formatted with **black 26** (`black .`; settings are in `pyproject.toml`). Run it before committing.
-- `make test` (or `pytest`): build all three dictionaries from the small excerpts in `tests/data` and check the output. It takes about a second and needs no downloads. `tests/make_fixtures.py` regenerates the excerpts from the full downloads; edit its headword lists to change what they cover. `tests/test_inflections.py` has table-driven tests of `inflect()`, one case per inflection class.
+- `make test` (or `pytest`): build all three dictionaries from the small excerpts in `tests/data` and check the output. It takes about a second and needs no downloads. `tests/make_fixtures.py` regenerates the excerpts from the full downloads; edit its headword lists to change what they cover. `tests/test_inflections.py` has table-driven tests of `inflect()`, one case per inflection class. `make coverage` runs the same tests under `pytest-cov` with branch coverage (settings in `pyproject.toml`) and lists the missed lines.
 - `make clean` removes generated files and downloads. `make clean_all` also removes the `.mobi` files.
 
-CI (`.github/workflows/build.yml`) checks formatting with black and runs `make test`, then runs a full `make` on Ubuntu. Pushing a tag creates a draft GitHub release with the three `.mobi` files.
+CI (`.github/workflows/build.yml`) checks formatting with black and runs `make coverage` (the report goes in the job summary; coverage is informational, with no threshold), then runs a full `make` on Ubuntu. Pushing a tag creates a draft GitHub release with the three `.mobi` files.
 
 To check a change for regressions, compare the generated `entry-*.html` files before and after it. The HTML is minified, so it can help to pretty-print it first. The `entry-pretty-print.sed` script (`sed -f entry-pretty-print.sed entry-<dict>-<section>.html`) inserts line breaks around the main tags (one sense, orthography and inflected form per line) for this purpose. It needs GNU sed (`gsed` on macOS).
 

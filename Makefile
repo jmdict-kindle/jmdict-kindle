@@ -100,10 +100,14 @@ combined.opf: JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2 
 test:
 	$(PYTHON3) -m pytest tests
 
+# Needs pytest-cov. Also writes coverage.xml, for CI.
+coverage:
+	$(PYTHON3) -m pytest --cov --cov-report=term-missing --cov-report=xml tests
+
 clean:
-	rm -rf *.opf entry-*.html *cover.jpg *.tar.bz2 *.gz *.csv *cover.png *.tmp *.zip cache
+	rm -rf *.opf entry-*.html *cover.jpg *.tar.bz2 *.gz *.csv *cover.png *.tmp *.zip cache .coverage coverage.xml
 
 clean_all: clean
 	rm -rf *.mobi
 
-.PHONY: all test clean
+.PHONY: all test coverage clean

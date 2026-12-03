@@ -43,6 +43,9 @@ on Kindle Fire or the Kindle apps (see the README).
   the code.
 - Run `make test` (needs [pytest](https://pytest.org/)). It builds all three
   dictionaries from the small excerpts in `tests/data` in about a second.
+  `make coverage` (needs
+  [pytest-cov](https://pytest-cov.readthedocs.io/)) also shows which lines and
+  branches the tests miss.
 - For quick iterations on the full data, run `make jmdict.opf`, which skips the
   slow `kindlegen` step. To parse only part of the dictionary, run
   `python3 jmdict.py --max-entries N` (see `--help`).
