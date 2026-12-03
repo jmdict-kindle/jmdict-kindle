@@ -23,6 +23,7 @@
 #
 
 
+import hashlib
 import os
 import sys
 import htmlmin
@@ -311,6 +312,14 @@ def write_index(
             f.write(content)
             f.truncate()
 
+    # The date of the source data, in YYYY-MM-DD form, or else today's.
+    if date is None:
+        date = Date.today().isoformat()
+
+    # Unique to the dictionary and the date of its data, and the same on
+    # every build of the same data.
+    uid = hashlib.sha256(f"{title}\n{date}".encode("utf-8")).hexdigest()[:16]
+
     # Write the OPF
     stream = open(
         os.path.join(output_dir, f"{dictionary_file_name}.opf"), "wt", encoding="UTF-8"
@@ -319,17 +328,12 @@ def write_index(
     stream.write('<package unique-identifier="uid">\n')
     stream.write("  <metadata>\n")
     stream.write('    <dc-metadata xmlns:dc="http://purl.org/metadata/dublin_core">\n')
-    stream.write(
-        f"      <dc:Identifier id=\"uid\">{hex(hash(title)).split('x')[1]}</dc:Identifier>\n"
-    )
+    stream.write(f'      <dc:Identifier id="uid">{uid}</dc:Identifier>\n')
     stream.write(f"      <dc:Title><h2>{title}</h2></dc:Title>\n")
     stream.write("      <dc:Language>ja</dc:Language>\n")
     stream.write(
         "      <dc:Creator>Electronic Dictionary Research &amp; Development Group</dc:Creator>\n"
     )
-    # The date of the source data, in YYYY-MM-DD form, or else today's.
-    if date is None:
-        date = Date.today().isoformat()
     stream.write(f"      <dc:Date>{date}</dc:Date>\n")
     stream.write(
         "      <dc:Copyrights>2013 Electronic Dictionary Research &amp; Development Group</dc:Copyrights>\n"

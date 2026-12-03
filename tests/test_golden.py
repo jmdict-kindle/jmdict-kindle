@@ -50,13 +50,7 @@ def entries_text(output, dictionary):
 
 
 def opf_text(output, dictionary):
-    # The identifier is Python's hash of the title, which changes from run to
-    # run unless PYTHONHASHSEED is set.
-    return re.sub(
-        r'(<dc:Identifier id="uid">)[0-9a-f]+(</dc:Identifier>)',
-        r"\1...\2",
-        read(output / f"{dictionary}.opf"),
-    )
+    return read(output / f"{dictionary}.opf")
 
 
 # The combined dictionary's entries are those of the other two, with a

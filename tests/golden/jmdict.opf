@@ -2,7 +2,7 @@
 <package unique-identifier="uid">
   <metadata>
     <dc-metadata xmlns:dc="http://purl.org/metadata/dublin_core">
-      <dc:Identifier id="uid">...</dc:Identifier>
+      <dc:Identifier id="uid">57c84eb6f7356c95</dc:Identifier>
       <dc:Title><h2>JMdict Japanese-English Dictionary</h2></dc:Title>
       <dc:Language>ja</dc:Language>
       <dc:Creator>Electronic Dictionary Research &amp; Development Group</dc:Creator>
