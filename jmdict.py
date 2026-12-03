@@ -269,11 +269,13 @@ class JMdictParser(XmlParser):
                 self.skip_element()
         self.element_end("entry")
 
-        # Aggregate the POS of all senses
-        posses = set()
+        # Aggregate the POS of all senses, in order of first appearance (a
+        # set's order would change from run to run, and with it the order of
+        # the inflection groups in the output).
+        posses = {}
         for sense in senses:
             for pos in sense.pos:
-                posses.add(pos)
+                posses[pos] = None
 
         for ortho in orthos:
             # Don't try to inflect katakana words

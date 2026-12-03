@@ -9,6 +9,8 @@ HEADER = """<?xml version="1.0" encoding="UTF-8"?>
 <!ENTITY v5k "Godan verb with 'ku' ending">
 <!ENTITY n "noun (common) (futsuumeishi)">
 <!ENTITY ksb "Kansai-ben">
+<!ENTITY v5u "Godan verb with 'u' ending">
+<!ENTITY v5u-s "Godan verb with 'u' ending (special class)">
 ]>
 <!-- JMdict created: 2026-01-02 -->
 <JMdict>
@@ -56,6 +58,23 @@ def test_katakana_is_not_inflected(tmp_path, capsys):
     # The all-katakana spelling is skipped.
     assert "ググル" not in warnings
     assert [o.inflgrps for o in entry.orthos] == [{}, {}]
+
+
+def test_inflection_group_order(tmp_path):
+    # The inflection groups follow the order of the POS in the senses.
+    # Both orders in one run: a set would get one of them wrong.
+    _, [first, second] = parse(
+        tmp_path,
+        """<entry><r_ele><reb>いとう</reb></r_ele>
+<sense><pos>&v5u;</pos><gloss>a</gloss></sense>
+<sense><pos>&v5u-s;</pos><gloss>b</gloss></sense></entry>
+<entry><r_ele><reb>とう</reb></r_ele>
+<sense><pos>&v5u-s;</pos><pos>&n;</pos><gloss>a</gloss></sense>
+<sense><pos>&v5u;</pos><gloss>b</gloss></sense></entry>
+""",
+    )
+    assert list(first.orthos[0].inflgrps) == ["v5u", "v5u-s"]
+    assert list(second.orthos[0].inflgrps) == ["v5u-s", "v5u"]
 
 
 def test_uncommon_kanji_pruning(tmp_path):
