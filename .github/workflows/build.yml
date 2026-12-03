@@ -35,7 +35,7 @@ jobs:
     - name: apt-install
       run: |
         sudo apt-get update -qq
-        sudo apt-get install -qq -y --no-install-recommends python3-cairo python3-pil python3-htmlmin python3-pytest python3-pytest-cov
+        sudo apt-get install -qq -y --no-install-recommends python3-pil python3-htmlmin python3-pytest python3-pytest-cov
     - name: test
       run: make coverage PYTHON3=/usr/bin/python3
     - name: coverage-summary
@@ -60,11 +60,6 @@ jobs:
         python: ["3.11", "3.15"]
     steps:
     - uses: actions/checkout@v7
-    - name: apt-install
-      # Headers to build pycairo, which has no Linux wheels.
-      run: |
-        sudo apt-get update -qq
-        sudo apt-get install -qq -y --no-install-recommends libcairo2-dev pkg-config
     - uses: astral-sh/setup-uv@v10.4.1  # No major-version tags since v8.
     - name: test
       run: uv run --python ${{ matrix.python }} make test PYTHON3=python
@@ -79,7 +74,7 @@ jobs:
     - name: apt-update
       run: sudo apt-get update -qq
     - name: apt-install
-      run: sudo apt-get install -qq -y --no-install-recommends python3-cairo python3-pil python3-htmlmin
+      run: sudo apt-get install -qq -y --no-install-recommends python3-pil python3-htmlmin
     # Reuse the downloaded data for up to 48 hours (a new key every 172800
     # seconds), to be gentle on the upstream servers and robust to their
     # outages. Without a fresh cache, restore the newest older one and try to

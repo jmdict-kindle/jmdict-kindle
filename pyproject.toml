@@ -9,8 +9,8 @@ dependencies = [
     # A fork of htmlmin, which imports the cgi module that Python 3.13
     # removed. The code is otherwise the same, and so is the output.
     "htmlmin2",
-    "Pillow",
-    "pycairo",
+    # 10.1 for ImageFont.load_default(size).
+    "Pillow>=10.1",
 ]
 
 [dependency-groups]

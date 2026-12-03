@@ -293,7 +293,14 @@ def write_index(
         stream.close()
 
     # create cover
-    createCover(dictionary_name, title, 768, 1024, output_dir)
+    createCover(
+        dictionary_name,
+        title,
+        dictionary_file_name,
+        768,
+        1024,
+        output_dir,
+    )
 
     # minify html
     minifier = htmlmin.Minifier(remove_empty_space=True)

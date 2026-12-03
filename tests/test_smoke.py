@@ -123,3 +123,14 @@ def test_names(output):
     jmnedict = entries(output, "jmnedict")
     for name in ("田中", "太郎", "東京", "任天堂", "ジョン"):
         find_entry(jmnedict, name)
+
+
+@pytest.mark.parametrize("dictionary", ["jmdict", "jmnedict", "combined"])
+def test_cover(output, dictionary):
+    from PIL import Image
+
+    with Image.open(output / f"{dictionary}-cover.jpg") as cover:
+        # A grayscale JPEG: Kindle doesn't show thumbnails for PNG covers.
+        assert cover.format == "JPEG"
+        assert cover.mode == "L"
+        assert cover.size == (768, 1024)

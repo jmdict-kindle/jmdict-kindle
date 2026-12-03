@@ -117,15 +117,13 @@ Requirements:
 
 * Python 3.11 or later, with:
 
-  * [Pycairo](http://www.cairographics.org/pycairo)
-  * [Pillow](http://pillow.readthedocs.io/en/latest/)
+  * [Pillow](http://pillow.readthedocs.io/en/latest/) 10.1 or later
   * [htmlmin](https://htmlmin.readthedocs.io/en/latest/index.html); from PyPI, use the
     [htmlmin2](https://pypi.org/project/htmlmin2/) fork, as the original fails on Python 3.13
     and later (Debian's package is patched)
 
-  On Debian or Ubuntu, install them with `sudo apt install python3-cairo python3-pil python3-htmlmin`.
-  They are also declared in `pyproject.toml`, so `uv sync` sets up a virtual environment with them
-  (building pycairo needs the cairo development files, e.g. `libcairo2-dev`).
+  On Debian or Ubuntu, install them with `sudo apt install python3-pil python3-htmlmin`.
+  They are also declared in `pyproject.toml`, so `uv sync` sets up a virtual environment with them.
 
 Inside of the makefile you can change the max number of sentences per entry, compression, as well as which sentences to include:
 
