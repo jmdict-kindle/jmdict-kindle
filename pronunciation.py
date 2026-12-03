@@ -21,6 +21,14 @@ translate_table = dict(zip(hiragana, katakana))
 HIGH_STATE = 0
 LOW_STATE = 1
 
+# Small kana that join the previous character into one mora (っ is a mora of
+# its own).
+SMALL_KANA = "ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ"
+
+
+def count_morae(kana):
+    return sum(1 for char in kana if char not in SMALL_KANA)
+
 
 class Pronunciation:
     def __init__(self, data_dir="pronunciation"):
@@ -247,7 +255,7 @@ def format_pronunciations(reading):
             if a == 0:
                 outstr = outstr + '</span><span class="l">'
                 state = LOW_STATE
-                mora.append(i + 1)
+                mora.append(count_morae(txt[: i + 1]))
         else:
             if a > 0:
                 outstr = outstr + '</span><span class="h">'
@@ -262,7 +270,7 @@ def format_pronunciations(reading):
         if a == 2:
             outstr = outstr + '</span><span class="l">&#42780;'
             state = LOW_STATE
-            mora.append(i + 1)
+            mora.append(count_morae(txt[: i + 1]))
 
     if len(mora) == 0:
         mora.append(0)

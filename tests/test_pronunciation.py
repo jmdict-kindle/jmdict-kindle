@@ -26,6 +26,11 @@ def fmt(reb, ac, nasal="", nopronounce=""):
         ("ことば", "12", f"{L}こ</span>{H}とば</span>{L}{DROP}</span> [3]"),
         ("こころ", "20", f"{L}こ</span>{H}こ</span>{L}{DROP}ろ</span> [2]"),  # nakadaka
         ("いのち", "200", f"{H}い</span>{L}{DROP}のち</span> [1]"),  # atamadaka
+        # The drop position counts morae, and きょ is one mora (今日 and
+        # 醤油 as in ACCDB_unicode.csv).
+        ("きょう", "120", f"{H}きょ</span>{L}{DROP}う</span> [1]"),
+        ("しょうゆ", "11", f"{L}しょ</span>{H}うゆ</span> [0]"),
+        ("きって", "020", f"{L}き</span>{H}っ</span>{L}{DROP}て</span> [2]"),
     ],
 )
 def test_accent(reb, ac, expected):
