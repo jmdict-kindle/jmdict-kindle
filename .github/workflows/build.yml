@@ -42,6 +42,14 @@ jobs:
       run: |
         echo '## Coverage' >> "$GITHUB_STEP_SUMMARY"
         /usr/bin/python3 -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+    # Pull requests from forks get no token; the upload then fails without
+    # failing the job.
+    - name: codecov
+      uses: codecov/codecov-action@v7
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
+        files: coverage.xml
+        disable_search: true
 
   build:
     needs: [black, test]
