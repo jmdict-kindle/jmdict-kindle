@@ -456,7 +456,7 @@ class JMnedictParser(JMdictParser):
         return sense
 
 
-def get_args():
+def get_args(argv=None):
     class DictAction(argparse.Action):
         def __init__(self, option_strings, dest, nargs=None, **kwargs):
             if nargs is not None:
@@ -563,11 +563,11 @@ def get_args():
         metavar="path",
         help="Directory for the generated files. Default is the current directory",
     )
-    return arg_parser.parse_args()
+    return arg_parser.parse_args(argv)
 
 
-def main():
-    args = get_args()
+def main(argv=None):
+    args = get_args(argv)
     os.makedirs(args.output_dir, exist_ok=True)
 
     # Create files

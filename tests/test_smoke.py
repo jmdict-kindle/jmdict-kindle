@@ -5,15 +5,16 @@ This covers the Python generation step (what `make jmdict.opf` and friends
 run), not kindlegen.
 """
 
+import contextlib
 import glob
 import gzip
 import os
 import re
-import subprocess
-import sys
 import tarfile
 
 import pytest
+
+import jmdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "tests", "data")
@@ -42,33 +43,30 @@ def output(tmp_path_factory):
             tar.add(os.path.join(DATA, name), arcname=name)
 
     out = tmp / "out"
-    # Run from the scratch directory, so that nothing can land in the
-    # repository.
-    subprocess.run(
-        [
-            sys.executable,
-            os.path.join(ROOT, "jmdict.py"),
-            "-d",
-            "jnc",
-            "-s",
-            "2",
-            "-a",
-            "-p",
-            "-i",
-            "--jmdict",
-            str(inputs / "JMdict_e.gz"),
-            "--jmnedict",
-            str(inputs / "JMnedict.xml.gz"),
-            "--tatoeba-sentences",
-            str(inputs / "sentences.tar.bz2"),
-            "--tatoeba-indices",
-            str(inputs / "jpn_indices.tar.bz2"),
-            "-o",
-            str(out),
-        ],
-        cwd=tmp,
-        check=True,
-    )
+    # Run in-process, so that coverage sees the generator, and from the
+    # scratch directory, so that nothing can land in the repository.
+    with contextlib.chdir(tmp):
+        jmdict.main(
+            [
+                "-d",
+                "jnc",
+                "-s",
+                "2",
+                "-a",
+                "-p",
+                "-i",
+                "--jmdict",
+                str(inputs / "JMdict_e.gz"),
+                "--jmnedict",
+                str(inputs / "JMnedict.xml.gz"),
+                "--tatoeba-sentences",
+                str(inputs / "sentences.tar.bz2"),
+                "--tatoeba-indices",
+                str(inputs / "jpn_indices.tar.bz2"),
+                "-o",
+                str(out),
+            ]
+        )
     return out
 
 
