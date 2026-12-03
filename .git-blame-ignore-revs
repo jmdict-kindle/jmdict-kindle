@@ -4,3 +4,6 @@
 
 # Format with ruff.
 21dad2f979ceaa60f9e425cc52fac23576e3ed08
+
+# Remove trailing whitespace.
+6ca5886e1cb35dafa77eca6fd07193dccdd6355f
