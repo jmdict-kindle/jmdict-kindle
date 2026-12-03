@@ -50,7 +50,7 @@ all: jmdict.mobi jmnedict.mobi combined.mobi
 
 cache:
 	mkdir $@
-	
+
 # Note that kindlegen was officially replaced by Kindle Previewer
 # Order-only, so that the directory's timestamp doesn't trigger a re-download.
 cache/kindlegen_linux_2.6_i386_v2_9.tar.gz: | cache

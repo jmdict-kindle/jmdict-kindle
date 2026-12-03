@@ -96,7 +96,7 @@ The pitch accent information is encoded in the following way:
 * ° for a __Nasal__ sound
 * If no formatting whatsoever is present then we do not have pitch information for that particular entry
 
-Examples: 
+Examples:
 * <ins>じ</ins>たい means L-H-H
 * <ins>ね</ins>が°ꜜ<ins>い</ins> means L-Hꜜ-L
 * <ins>ぜ</ins>んしん means L-H-H-H
