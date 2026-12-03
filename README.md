@@ -115,11 +115,13 @@ Requirements:
 
   * On Windows, run all the commands below inside WSL 2. WSL 1 can't run the 32-bit `kindlegen` the build downloads.
 
-* Python 3.11 or 3.12 (htmlmin doesn't work with Python 3.13 or later), with:
+* Python 3.11 or later, with:
 
   * [Pycairo](http://www.cairographics.org/pycairo)
   * [Pillow](http://pillow.readthedocs.io/en/latest/)
-  * [htmlmin](https://htmlmin.readthedocs.io/en/latest/index.html)
+  * [htmlmin](https://htmlmin.readthedocs.io/en/latest/index.html); from PyPI, use the
+    [htmlmin2](https://pypi.org/project/htmlmin2/) fork, as the original fails on Python 3.13
+    and later (Debian's package is patched)
 
   On Debian or Ubuntu, install them with `sudo apt install python3-cairo python3-pil python3-htmlmin`.
   They are also declared in `pyproject.toml`, so `uv sync` sets up a virtual environment with them

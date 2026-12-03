@@ -4,10 +4,11 @@ version = "3.0"
 description = "Japanese-English dictionaries for Kindle, built from JMdict, JMnedict and Tatoeba"
 readme = "README.md"
 license = "MIT AND GPL-2.0-or-later"
-# htmlmin imports the cgi module, which Python 3.13 removed.
-requires-python = ">=3.11,<3.13"
+requires-python = ">=3.11"
 dependencies = [
-    "htmlmin",
+    # A fork of htmlmin, which imports the cgi module that Python 3.13
+    # removed. The code is otherwise the same, and so is the output.
+    "htmlmin2",
     "Pillow",
     "pycairo",
 ]
