@@ -123,7 +123,7 @@ def inflect(dict_form, pos):
             infl["negative"] = root + "さない"
             infl["participle"] = infl["nominal"] + "て"
             infl["potential"] = root + "せる"
-            infl["volitional"] = root + "ぞう"
+            infl["volitional"] = root + "そう"
 
         elif pos == "v5n":
             _check(dict_form, pos, "ぬ")
