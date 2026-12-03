@@ -52,9 +52,14 @@ cache:
 	mkdir $@
 
 # Note that kindlegen was officially replaced by Kindle Previewer
+KINDLEGEN_SHA256 = 9828db5a2c8970d487ada2caa91a3b6403210d5d183a7e3849b1b206ff042296
+
 # Order-only, so that the directory's timestamp doesn't trigger a re-download.
+# The download is checked against KINDLEGEN_SHA256 before it is used.
 cache/kindlegen_linux_2.6_i386_v2_9.tar.gz: | cache
-	$(WGET) -O $@ https://www.dropbox.com/s/dl/vvg1n3mu04fdkoh
+	$(WGET) -O $@.tmp https://www.dropbox.com/s/dl/vvg1n3mu04fdkoh
+	echo "$(KINDLEGEN_SHA256)  $@.tmp" | sha256sum -c -
+	mv $@.tmp $@
 
 # See also https://wiki.mobileread.com/wiki/KindleGen
 kindlegen: cache/kindlegen_linux_2.6_i386_v2_9.tar.gz
