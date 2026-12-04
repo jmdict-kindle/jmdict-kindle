@@ -40,7 +40,7 @@ Download
 ========
 
 You can download the latest version of the dictionary from
-[here](https://github.com/jrfonseca/jmdict-kindle/releases).
+[here](https://github.com/jmdict-kindle/jmdict-kindle/releases).
 
 
 Install
@@ -84,7 +84,7 @@ This will override the
 Kindle iOS App
 ------------------
 
-The steps for iOS App are [similar](https://learnoutlive.com/add-german-english-dictionary-to-kindle-on-your-ipad-or-iphone-ios/) the Android App above.  **Unfortunately the Kindle iOS App [seems to suffer from the same limitations regarding inflections](https://github.com/jrfonseca/jmdict-kindle/issues/15).**
+The steps for iOS App are [similar](https://learnoutlive.com/add-german-english-dictionary-to-kindle-on-your-ipad-or-iphone-ios/) the Android App above.  **Unfortunately the Kindle iOS App [seems to suffer from the same limitations regarding inflections](https://github.com/jmdict-kindle/jmdict-kindle/issues/15).**
 
 Pitch accent information
 ====================
@@ -107,7 +107,7 @@ For more information see [Japanese pitch accent - Wikipedia](https://en.wikipedi
 Building from source
 ====================
 
-[![Build](https://github.com/jrfonseca/jmdict-kindle/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/jrfonseca/jmdict-kindle/actions/workflows/build.yml)
+[![Build](https://github.com/jmdict-kindle/jmdict-kindle/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/jmdict-kindle/jmdict-kindle/actions/workflows/build.yml)
 
 Requirements:
 
