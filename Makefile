@@ -2,22 +2,17 @@
 # but it is excruciatingly slow. That's why -c1 is selected by default.
 COMPRESSION ?= 1
 
-# Sets the max sentences per entry
-# The combined dictionary uses at most 2, to stay under kindlegen's size limit
-# (see combined.opf below).
+# Sets the max example sentences per entry (jmdict.mobi and combined.mobi).
 SENTENCES ?= 5
 
 # This flag determines whether only good and verified sentences are used in the
 # dictionary. Set it to TRUE if you only want those sentences.
-# It is only used by jmdict.mobi
-# It is ignored bei combined.mobi. There it is always true
-# This is due to size constraints.
 ONLY_CHECKED_SENTENCES ?= FALSE
 
-# If true adds pronunciations to entries. The combined dictionary ignores this flag due to size constraints
+# If true adds pronunciations to entries.
 PRONUNCIATIONS ?= TRUE
 
-# If true adds additional information to entries. The combined dictionary ignores this flag due to size constraints
+# If true adds additional information to entries.
 ADDITIONAL_INFO ?= TRUE
 
 # Fail fast and retry on stalled or refused connections, instead of hanging
@@ -41,6 +36,11 @@ endif
 
 ifeq ($(ADDITIONAL_INFO), TRUE)
 	FLAGS += -i
+endif
+
+SENTENCE_FLAGS = -s $(SENTENCES)
+ifneq ($(ONLY_CHECKED_SENTENCES), TRUE)
+	SENTENCE_FLAGS += -a
 endif
 
 PYTHON3 ?= python3
@@ -79,32 +79,22 @@ jpn_indices.tar.bz2:
 	$(call download,$(TATOEBA_URL)/$@)
 
 jmdict.opf: JMdict_e.gz sentences.tar.bz2 jpn_indices.tar.bz2 style.css JMdict-frontmatter.html
-ifeq ($(ONLY_CHECKED_SENTENCES), TRUE)
-	$(PYTHON3) jmdict.py -s $(SENTENCES) -d j $(FLAGS)
-else
-	$(PYTHON3) jmdict.py -a -s $(SENTENCES) -d j $(FLAGS)
-endif
+	$(PYTHON3) jmdict.py $(SENTENCE_FLAGS) -d j $(FLAGS)
 
 jmnedict.opf: JMnedict.xml.gz style.css JMnedict-Frontmatter.html
 	$(PYTHON3) jmdict.py -d n $(FLAGS)
 
-# The combined dictionary deliberately leaves out $(FLAGS) (pronunciations and
-# additional info) and -a (unchecked sentences), and caps the sentences at 2,
-# so that it stays under kindlegen's size limit.  See commits b72a48c, 52429ea
-# and 8dfb7be, and PR #7.
-#
 # kindlegen refuses a book whose uncompressed text is over about 325 MiB
 # (about 550 MB of entry HTML), with "E23026: The maximum book size we support
 # is 650 MB" and exit status 2, so the build fails loudly.  The 650 MB seems to
 # count each character as 2 bytes; the .mobi itself is under 180 MB at that
-# point.  As of 2026-12, combined.mobi has about 163 MiB of text even without
-# these reductions, half the limit.
+# point.  As of 2026-12, combined.mobi has about 163 MiB of text with all of
+# the features of jmdict.mobi, half the limit.  Until then it left out
+# pronunciations, additional info and unchecked sentences, and had at most 2
+# sentences per entry, for size reasons that no longer apply (see commits
+# b72a48c, 52429ea and 8dfb7be, and PR #7).
 combined.opf: JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2 style.css Combined-Frontmatter.html
-	if [ $(SENTENCES) -gt 2 ]; then \
-		$(PYTHON3) jmdict.py -s 2 -d c ; \
-	else  \
-		$(PYTHON3) jmdict.py -s $(SENTENCES) -d c ; \
-	fi
+	$(PYTHON3) jmdict.py $(SENTENCE_FLAGS) -d c $(FLAGS)
 
 %.mobi: %.opf kindlegen
 	$(KINDLEGEN) $< -c$(COMPRESSION) -verbose -dont_append_source -o $@

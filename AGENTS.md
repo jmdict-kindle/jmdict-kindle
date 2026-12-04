@@ -4,14 +4,14 @@ This file provides guidance to AI coding agents (Claude Code, Codex, Copilot, et
 
 ## What this is
 
-A build pipeline that turns the JMdict (Japanese–English), JMnedict (Japanese names) and Tatoeba (example sentences) databases into Kindle `.mobi` dictionaries for e-Ink devices. There are three outputs: `jmdict.mobi`, `jmnedict.mobi` and `combined.mobi` (both data sets, but with sentences and pronunciations reduced or removed to stay under the size limit).
+A build pipeline that turns the JMdict (Japanese–English), JMnedict (Japanese names) and Tatoeba (example sentences) databases into Kindle `.mobi` dictionaries for e-Ink devices. There are three outputs: `jmdict.mobi`, `jmnedict.mobi` and `combined.mobi` (both data sets, with the same features as `jmdict.mobi`).
 
 ## Commands
 
 - `make`: download the source data, generate everything and build all `.mobi` files. On Linux, it downloads the legacy `kindlegen` binary into `cache/`. On Windows, run it inside WSL 2 (WSL 1 can't run the 32-bit `kindlegen`).
 - `make jmdict.mobi` / `make jmnedict.mobi` / `make combined.mobi`: build a single dictionary.
 - `make jmdict.opf`: run only the Python generation step. It writes the `.opf`, the `entry-*.html` files and the cover. This is the step to iterate on, since the `kindlegen` step is slow.
-- Make variables (see the top of `Makefile`): `SENTENCES` (5 by default, at most 2 for combined), `ONLY_CHECKED_SENTENCES`, `PRONUNCIATIONS` (passes `-p`), `ADDITIONAL_INFO` (passes `-i`), `COMPRESSION`.
+- Make variables (see the top of `Makefile`): `SENTENCES` (5 by default), `ONLY_CHECKED_SENTENCES`, `PRONUNCIATIONS` (passes `-p`), `ADDITIONAL_INFO` (passes `-i`), `COMPRESSION`.
 - Run the generator directly: `python3 jmdict.py -d j|n|c [-s N] [-a] [-p] [-i]`. By default it reads the downloaded `JMdict_e.gz`, `JMnedict.xml.gz`, `sentences.tar.bz2` and `jpn_indices.tar.bz2` from the current directory and writes its output there; `--jmdict`, `--jmnedict`, `--tatoeba-sentences`, `--tatoeba-indices`, `--pronunciation-dir` and `-o`/`--output-dir` change that (see `--help`).
 - For quick experiments, `--max-entries N` parses only the first N entries of each source. It skips the uncommon-kanji pruning, which needs the whole dictionary.
 - The date in each `.opf` comes from the `<!-- JMdict created: YYYY-MM-DD -->` comment in the source XML (the later of the two dates for the combined dictionary). The `.opf` identifier is a hash of the title and that date, so building the same data twice gives identical output.
@@ -38,6 +38,6 @@ The core data types (`Entry`, `Ortho`, `Kanji`, `Reading`, `Sense`, `Sentence`) 
 
 ## Constraints
 
-- kindlegen size limit: kindlegen refuses a book whose uncompressed text is over about 325 MiB (about 550 MB of `entry-*.html`), with `E23026: The maximum book size we support is 650 MB`, exit status 2 and no `.mobi`, after a full-length run (the 650 MB seems to count each character as 2 bytes). The `.mobi` size says little: it is under 180 MB at that point. The text length is the 32-bit big-endian number at bytes 4–7 of the `.mobi`'s first record (the PalmDOC header). As of 2026-12, `combined.mobi` is at about half the limit (163 MiB of text, 274 MB of HTML) even without the reductions the Makefile applies to it. Keep size in mind when adding per-entry content.
+- kindlegen size limit: kindlegen refuses a book whose uncompressed text is over about 325 MiB (about 550 MB of `entry-*.html`), with `E23026: The maximum book size we support is 650 MB`, exit status 2 and no `.mobi`, after a full-length run (the 650 MB seems to count each character as 2 bytes). The `.mobi` size says little: it is under 180 MB at that point. The text length is the 32-bit big-endian number at bytes 4–7 of the `.mobi`'s first record (the PalmDOC header). As of 2026-12, `combined.mobi` is at about half the limit (163 MiB of text, 274 MB of HTML) with all its features. Keep size in mind when adding per-entry content.
 - Generated files (`*.opf`, `entry-*.html`, covers, downloads, `*.mobi`) are git-ignored and clutter the repo root. Don't commit them.
 - `inflections.py` is GPL-2+ (it comes from the Choplair Nihongo conjugator). The rest of the code is MIT.

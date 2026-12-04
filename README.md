@@ -53,7 +53,7 @@ There are in total 3 dictionaries:
 
 * `jmdict.mobi`: Contains data from the JMedict database, with additional examples. It does not contain proper names.
 * `jmnedict.mobi`: Contains Japanese proper names from the JMnedict database.
-* `combined.mobi`: Contains the data from both of the above dictionaries. _Please note that a lot of features are missing from the combined dictionary (sentences, pronunciation, ...) due to size constraints. Therefore, it is not suggested to use this dictionary_.
+* `combined.mobi`: Contains the data from both of the above dictionaries, with the same features (sentences, pronunciation, ...), so that both words and names can be looked up without switching dictionaries.
 
 To install any of the dictionaries (you can also install all three of them) into your device follow these steps:
 
@@ -132,23 +132,17 @@ Inside of the makefile you can change the max number of sentences per entry, com
 # but it is excruciatingly slow. That's why -c1 is selected by default.
 COMPRESSION ?= 1
 
-# Sets the max sentences per entry only for the jmdict.mobi.
-# It is ignored by combined.mobi due to size restrictions.
-# If there are too many sentences for the combined dictionary,
-# it will not build (exceeds 650MB size limit). The amount is limited to 2 in this makefile for the combined.mobi
+# Sets the max example sentences per entry (jmdict.mobi and combined.mobi).
 SENTENCES ?= 5
 
 # This flag determines whether only good and verified sentences are used in the
 # dictionary. Set it to TRUE if you only want those sentences.
-# It is only used by jmdict.mobi
-# It is ignored bei combined.mobi. There it is always true
-# This is due to size constraints.
 ONLY_CHECKED_SENTENCES ?= FALSE
 
-# If true adds pronunciations to entries. The combined dictionary ignores this flag due to size constraints
+# If true adds pronunciations to entries.
 PRONUNCIATIONS ?= TRUE
 
-# If true adds additional information to entries. The combined dictionary ignores this flag due to size constraints
+# If true adds additional information to entries.
 ADDITIONAL_INFO ?= TRUE
 ```
 
