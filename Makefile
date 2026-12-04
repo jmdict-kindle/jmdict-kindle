@@ -3,8 +3,8 @@
 COMPRESSION ?= 1
 
 # Sets the max sentences per entry
-# If there are too many sentences for the combined dictionary,
-# it will not build (exceeds 650MB size limit). The amount is limited to 2 in this makefile for the combined.mobi
+# The combined dictionary uses at most 2, to stay under kindlegen's size limit
+# (see combined.opf below).
 SENTENCES ?= 5
 
 # This flag determines whether only good and verified sentences are used in the
@@ -90,8 +90,15 @@ jmnedict.opf: JMnedict.xml.gz style.css JMnedict-Frontmatter.html
 
 # The combined dictionary deliberately leaves out $(FLAGS) (pronunciations and
 # additional info) and -a (unchecked sentences), and caps the sentences at 2,
-# so that it stays under the 650MB size limit.  See commits b72a48c, 52429ea
+# so that it stays under kindlegen's size limit.  See commits b72a48c, 52429ea
 # and 8dfb7be, and PR #7.
+#
+# kindlegen refuses a book whose uncompressed text is over about 325 MiB
+# (about 550 MB of entry HTML), with "E23026: The maximum book size we support
+# is 650 MB" and exit status 2, so the build fails loudly.  The 650 MB seems to
+# count each character as 2 bytes; the .mobi itself is under 180 MB at that
+# point.  As of 2026-12, combined.mobi has about 163 MiB of text even without
+# these reductions, half the limit.
 combined.opf: JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2 style.css Combined-Frontmatter.html
 	if [ $(SENTENCES) -gt 2 ]; then \
 		$(PYTHON3) jmdict.py -s 2 -d c ; \

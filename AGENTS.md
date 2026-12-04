@@ -38,6 +38,6 @@ The core data types (`Entry`, `Ortho`, `Kanji`, `Reading`, `Sense`, `Sentence`) 
 
 ## Constraints
 
-- Kindle size limit: the combined dictionary must stay under about 650MB, which is why the Makefile caps its sentences. Keep size in mind when adding per-entry content.
+- kindlegen size limit: kindlegen refuses a book whose uncompressed text is over about 325 MiB (about 550 MB of `entry-*.html`), with `E23026: The maximum book size we support is 650 MB`, exit status 2 and no `.mobi`, after a full-length run (the 650 MB seems to count each character as 2 bytes). The `.mobi` size says little: it is under 180 MB at that point. The text length is the 32-bit big-endian number at bytes 4–7 of the `.mobi`'s first record (the PalmDOC header). As of 2026-12, `combined.mobi` is at about half the limit (163 MiB of text, 274 MB of HTML) even without the reductions the Makefile applies to it. Keep size in mind when adding per-entry content.
 - Generated files (`*.opf`, `entry-*.html`, covers, downloads, `*.mobi`) are git-ignored and clutter the repo root. Don't commit them.
 - `inflections.py` is GPL-2+ (it comes from the Choplair Nihongo conjugator). The rest of the code is MIT.
