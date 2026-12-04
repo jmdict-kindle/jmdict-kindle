@@ -27,3 +27,10 @@ repos:
     rev: 0.40.0
     hooks:
       - id: check-dependabot
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.4.1
+    hooks:
+      - id: mypy
+        # Check the project as a whole, with its dependencies' types.
+        pass_filenames: false
+        additional_dependencies: [Pillow, pytest]

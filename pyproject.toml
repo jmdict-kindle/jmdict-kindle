@@ -36,3 +36,10 @@ omit = ["tests/*"]
 
 [tool.ruff]
 line-length = 88
+
+# Lenient: only the annotated code and obvious type errors are checked.
+[tool.mypy]
+files = ["*.py", "tests/*.py"]
+mypy_path = "."
+# htmlmin has no type information.
+ignore_missing_imports = true

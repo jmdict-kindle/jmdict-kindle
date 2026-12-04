@@ -15,8 +15,7 @@ katakana = (
     "ナニヌネノハヒフヘホマミムメモヤユヨラリルレロ"
     "ワヲンァィゥェォャュョッ"
 )
-hiragana = [ord(char) for char in hiragana]
-translate_table = dict(zip(hiragana, katakana))
+translate_table = str.maketrans(hiragana, katakana)
 
 HIGH_STATE = 0
 LOW_STATE = 1
