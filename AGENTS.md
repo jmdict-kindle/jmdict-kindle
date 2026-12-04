@@ -34,7 +34,7 @@ The data flows in one direction, all driven by `jmdict.py:main()`:
 4. **Enrichment** (optional): `pronunciation.py` adds pitch-accent data from `pronunciation/ACCDB_unicode.csv` and `pronunciation/accents.tsv` to `Reading.pronunciation`, and `format_pronunciations` renders it (underline = low, ꜜ = drop, ° = nasal). `exampleSentences.py` extracts the Tatoeba tarballs and attaches `Sentence`s to entries by matching orthographies, preferring "good"/verified sentences.
 5. **Output** (`dictionary.py:write_index`): sorts the entries, splits them into one `entry-<dict>-<section>.html` per leading kana section, writes the Kindle `idx:` markup, minifies the HTML with `htmlmin`, draws the cover with `cover.py` (Pillow, with its bundled font, so the cover is the same on every machine) and writes `<dict>.opf`. The `.opf` references `style.css` and the hand-written `*-[Ff]rontmatter.html` files. Vocabulary entries go in index `v` and names in index `n`. The combined dictionary uses no named default index.
 
-The core data types (`Entry`, `Ortho`, `Kanji`, `Reading`, `Sense`, `Sentence`) are defined in `dictionary.py`. Modules share names through `from x import *`.
+The core data types (`Entry`, `Ortho`, `Kanji`, `Reading`, `Sense`, `Sentence`) are defined in `dictionary.py`. Modules import the names they use explicitly.
 
 ## Constraints
 

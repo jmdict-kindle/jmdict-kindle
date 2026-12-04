@@ -3,7 +3,7 @@ import os
 import re
 import tarfile
 
-from dictionary import *
+from dictionary import VOCAB_ENTRY, Sentence
 
 
 def extract(archive, directory):

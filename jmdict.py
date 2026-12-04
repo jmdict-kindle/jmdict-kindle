@@ -30,10 +30,20 @@ import sys
 import xml.parsers.expat
 from types import SimpleNamespace
 
-from dictionary import *
-from exampleSentences import *
-from inflections import *
-from kana import *
+from dictionary import (
+    NAME_ENTRY,
+    NAME_INDEX,
+    VOCAB_INDEX,
+    Entry,
+    Kanji,
+    Ortho,
+    Reading,
+    Sense,
+    write_index,
+)
+from exampleSentences import ExampleSentences
+from inflections import InflectionError, inflect
+from kana import is_kana, is_katakana
 from pronunciation import Pronunciation
 
 XML_ELEMENT_START, XML_ELEMENT_END, XML_CHARACTER_DATA, XML_EOF = range(4)

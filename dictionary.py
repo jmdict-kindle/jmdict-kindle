@@ -30,8 +30,8 @@ from html import escape
 
 import htmlmin
 
-from cover import *
-from kana import *
+from cover import createCover
+from kana import is_kana
 from pronunciation import format_pronunciations
 
 NAME_ENTRY, VOCAB_ENTRY = range(2)
