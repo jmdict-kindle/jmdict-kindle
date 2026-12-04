@@ -4,11 +4,14 @@ on:
   push:
   pull_request:
   schedule:
-  - cron: '0 0 1 * *' # monthly
+  # Build monthly, to catch upstream breakage early; release quarterly (see
+  # the release job), as the data changes slowly.
+  - cron: '0 0 1 1,4,7,10 *'
+  - cron: '0 0 1 2,3,5,6,8,9,11,12 *'
   workflow_dispatch:
     inputs:
       release:
-        description: Create a draft release from this build, as the monthly run does
+        description: Create a draft release from this build, as the quarterly run does
         type: boolean
         default: false
 
@@ -126,13 +129,13 @@ jobs:
         name: mobi
         path: '*.mobi'
 
-  # Pushing a tag creates a draft release with that name. The monthly
+  # Pushing a tag creates a draft release with that name. The quarterly
   # scheduled build (or a manual run with the release option) creates one
   # named after the version, unless it exists already (no new data).
   release:
     if: >-
       (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/'))
-      || github.event_name == 'schedule'
+      || github.event.schedule == '0 0 1 1,4,7,10 *'
       || (github.event_name == 'workflow_dispatch' && inputs.release)
     needs: build
     runs-on: ubuntu-latest
