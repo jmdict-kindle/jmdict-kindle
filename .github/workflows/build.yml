@@ -6,6 +6,11 @@ on:
   schedule:
   - cron: '0 0 1 * *' # monthly
   workflow_dispatch:
+    inputs:
+      release:
+        description: Create a draft release from this build, as the monthly run does
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -67,6 +72,8 @@ jobs:
   build:
     needs: [pre-commit, test, test-python]
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
     - uses: actions/checkout@v7
       with:
@@ -104,33 +111,68 @@ jobs:
       env:
         MAKEFLAGS: -j2
         PYTHON3: /usr/bin/python3
+    # The project version and the date of the data, e.g. 3.0.20261201. The
+    # combined dictionary's date is the later of the JMdict and JMnedict ones.
+    - name: version
+      id: version
+      run: |
+        project=$(/usr/bin/python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+        date=$(sed -n 's|.*<dc:Date>\([0-9-]*\)</dc:Date>.*|\1|p' combined.opf | tr -d -)
+        test -n "$date"
+        echo "version=$project.$date" | tee -a "$GITHUB_OUTPUT"
     - name: upload-artifact
       uses: actions/upload-artifact@v7
       with:
         name: mobi
         path: '*.mobi'
 
-  # See https://github.com/actions/upload-release-asset
+  # Pushing a tag creates a draft release with that name. The monthly
+  # scheduled build (or a manual run with the release option) creates one
+  # named after the version, unless it exists already (no new data).
   release:
-    # https://github.community/t/trigger-job-on-tag-push-only/18076/2
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/'))
+      || github.event_name == 'schedule'
+      || (github.event_name == 'workflow_dispatch' && inputs.release)
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
     steps:
-    - uses: actions/checkout@v7
+    - name: tag
+      id: tag
+      env:
+        REF_NAME: ${{ github.ref_name }}
+        VERSION: ${{ needs.build.outputs.version }}
+      run: |
+        if [ "$GITHUB_REF_TYPE" = tag ]; then
+          tag=$REF_NAME
+        else
+          tag=$VERSION
+          if gh release view "$tag" >/dev/null 2>&1 ||
+             gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "::notice::$tag already exists; no new release."
+            tag=
+          fi
+        fi
+        echo "tag=$tag" | tee -a "$GITHUB_OUTPUT"
     - uses: actions/download-artifact@v8
+      if: steps.tag.outputs.tag
       id: download
       with:
         name: mobi
         path: artifacts
-    - run: ls -lR ${{ steps.download.outputs.download-path }}
+    # A draft until the release has had a last look; publishing it creates
+    # the tag on the commit that was built.
     - name: create release
+      if: steps.tag.outputs.tag
       env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        TAG: ${{ steps.tag.outputs.tag }}
+        DIR: ${{ steps.download.outputs.download-path }}
       run: >
-        gh release create --draft --title "${{ github.ref_name }}" --generate-notes "${{ github.ref_name }}"
-        ${{ steps.download.outputs.download-path }}/jmdict.mobi
-        ${{ steps.download.outputs.download-path }}/jmnedict.mobi
-        ${{ steps.download.outputs.download-path }}/combined.mobi
+        gh release create "$TAG" --draft --title "$TAG" --target "$GITHUB_SHA"
+        --generate-notes
+        "$DIR/jmdict.mobi" "$DIR/jmnedict.mobi" "$DIR/combined.mobi"
