@@ -159,6 +159,32 @@ jobs:
           fi
         fi
         echo "tag=$tag" | tee -a "$GITHUB_OUTPUT"
+    # The maintainer's changes don't arrive as pull requests, so the notes
+    # list the commits since the latest published release, followed by
+    # GitHub's generated list of merged pull requests.
+    - uses: actions/checkout@v7
+      if: steps.tag.outputs.tag
+      with:
+        fetch-depth: 0
+    - name: notes
+      if: steps.tag.outputs.tag
+      id: notes
+      env:
+        VERSION: ${{ needs.build.outputs.version }}
+      run: |
+        prev=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName')
+        echo "start=$prev" | tee -a "$GITHUB_OUTPUT"
+        {
+          echo "## Changes since $prev"
+          echo
+          git log --no-merges --format='* %s' "$prev..$GITHUB_SHA" | sed 's/ *\[ci skip\]//'
+          echo
+          # Also keeps the generated notes, which gh appends after a single
+          # newline, out of the last list item.
+          echo "Built from the JMdict and JMnedict data of $(date -d "${VERSION##*.}" +%Y-%m-%d)."
+          echo
+        } > notes.md
+        cat notes.md
     - uses: actions/download-artifact@v8
       if: steps.tag.outputs.tag
       id: download
@@ -166,13 +192,15 @@ jobs:
         name: mobi
         path: artifacts
     # A draft until the release has had a last look; publishing it creates
-    # the tag on the commit that was built.
+    # the tag on the commit that was built. Until then, the "Full Changelog"
+    # link in the notes is broken, as it compares against that tag.
     - name: create release
       if: steps.tag.outputs.tag
       env:
         TAG: ${{ steps.tag.outputs.tag }}
+        START: ${{ steps.notes.outputs.start }}
         DIR: ${{ steps.download.outputs.download-path }}
       run: >
         gh release create "$TAG" --draft --title "$TAG" --target "$GITHUB_SHA"
-        --generate-notes
+        --notes-file notes.md --generate-notes --notes-start-tag "$START"
         "$DIR/jmdict.mobi" "$DIR/jmnedict.mobi" "$DIR/combined.mobi"
