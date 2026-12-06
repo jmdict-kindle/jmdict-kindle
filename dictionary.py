@@ -218,7 +218,7 @@ def write_index(
                     + "】"
                 )
 
-            stream.write(f"<p class=lab>{label}</p>\n")
+            stream.write(f"<p><b>{label}</b></p>\n")
 
             if len(special_readings.keys()) > 0:
                 for kanji, kanji_readings in special_readings.items():
@@ -228,7 +228,7 @@ def write_index(
                         readings.append(format_pronunciations(reading))
                     label = ";".join(readings)
                     label += "【" + escape(kanji, quote=False) + "】"
-                    stream.write(f"<p class=lab>{label}</p>\n")
+                    stream.write(f"<p><b>{label}</b></p>\n")
         else:
             label = ";".join([reading.reb for reading in entry.readings])
             if entry.kanjis:
@@ -242,7 +242,7 @@ def write_index(
                 stream.write("   <li>")
                 if sense.pos or sense.dial or sense.misc:
                     stream.write(
-                        f"      <span class=pos>{escape(','.join(sense.pos + sense.dial + sense.misc))}</span>\n"
+                        f"      <i>{escape(','.join(sense.pos + sense.dial + sense.misc))}</i>\n"
                     )
                 stream.write(f"      {escape('; '.join(sense.gloss), quote=False)}")
                 if len(sense.s_inf) > 0 and add_entry_info:
@@ -255,7 +255,7 @@ def write_index(
 
         if entry.entry_type == VOCAB_ENTRY and len(entry.sentences) > 0:
             stream.write("<div class=ex>\n")
-            stream.write(' <span class="exh">Examples:</span>\n')
+            stream.write(" <b>Examples:</b>\n")
             entry.sentences.sort(
                 reverse=True, key=lambda sentence: sentence.good_sentence
             )

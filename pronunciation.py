@@ -229,13 +229,13 @@ def format_pronunciations(reading):
 
     # The nopronouncepos positions (devoiced sounds) are not shown.
 
+    # Low pitch is underlined; high pitch is plain text.
     outstr = ""
     if int(accent[0]) > 0:
         state = HIGH_STATE
-        outstr = outstr + '<span class="h">'
     else:
         state = LOW_STATE
-        outstr = outstr + '<span class="l">'
+        outstr = outstr + "<u>"
 
     mora = []
     for i in range(strlen):
@@ -243,24 +243,26 @@ def format_pronunciations(reading):
 
         if state == HIGH_STATE:
             if a == 0:
-                outstr = outstr + '</span><span class="l">'
+                outstr = outstr + "<u>"
                 state = LOW_STATE
                 mora.append(count_morae(txt[: i + 1]))
         else:
             if a > 0:
-                outstr = outstr + '</span><span class="h">'
+                outstr = outstr + "</u>"
                 state = HIGH_STATE
 
         outstr = outstr + escape(txt[i], quote=False)
         if (i + 1) in nasal:
-            outstr = outstr + '<span class="nas">&#176;</span>'
+            outstr = outstr + "&#176;"
         if a == 2:
-            outstr = outstr + '</span><span class="l">&#42780;'
+            outstr = outstr + "<u>&#42780;"
             state = LOW_STATE
             mora.append(count_morae(txt[: i + 1]))
 
     if len(mora) == 0:
         mora.append(0)
     separator = "; "
-    outstr = outstr + f"</span> [{separator.join(str(x) for x in mora)}]"
+    if state == LOW_STATE:
+        outstr = outstr + "</u>"
+    outstr = outstr + f" [{separator.join(str(x) for x in mora)}]"
     return outstr

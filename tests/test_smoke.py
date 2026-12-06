@@ -111,8 +111,8 @@ def test_uncommon_kanji_pruning(output):
 def test_enrichment(output):
     jmdict = entries(output, "jmdict")
     html = "".join(jmdict)
-    # Pitch accent (low/high spans) and example sentences.
-    assert "class=l" in html or 'class="l"' in html
+    # Pitch accent (low pitch underlined) and example sentences.
+    assert "<u>" in html
     assert "class=sen" in html or 'class="sen"' in html
     # No entry has more sentences than asked for.
     for entry in jmdict:
