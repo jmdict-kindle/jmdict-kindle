@@ -99,6 +99,13 @@ combined.opf: JMdict_e.gz JMnedict.xml.gz sentences.tar.bz2 jpn_indices.tar.bz2 
 %.mobi: %.opf kindlegen
 	$(KINDLEGEN) $< -c$(COMPRESSION) -verbose -dont_append_source -o $@
 
+# A short Japanese book for checking the dictionaries on a device (see
+# tests/device/sample.html).  kindlegen writes it next to the .opf, and exits
+# with status 1 for warnings only, such as the missing cover.
+sample.mobi: tests/device/sample.opf tests/device/sample.html kindlegen
+	$(KINDLEGEN) $< -dont_append_source -o $@ || test $$? -eq 1
+	mv tests/device/$@ $@
+
 test:
 	$(PYTHON3) -m pytest tests
 

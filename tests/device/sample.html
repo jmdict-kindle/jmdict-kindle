@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<title>JMdict device test sample</title>
+<style type="text/css">
+p { margin-top: 0; margin-bottom: 0.3em; text-indent: 0; }
+h3 { margin-top: 0.8em; margin-bottom: 0.2em; }
+</style>
+</head>
+<body>
+<!-- Build with `make sample.mobi`; see the note below. -->
+<p style="font-size:0.8em;color:#666666"><i>A test of the JMdict dictionaries. Copy this book and the dictionaries to the Kindle, and make the one under test the default Japanese dictionary. Below each line, a grey note names the words to tap and what each should show. Words marked "names" need jmnedict or combined; the others need jmdict or combined.</i></p>
+<h3>1. 辞書形</h3>
+<p>毎朝パンを食べる。友達とよくしゃべる。長く歩くとくたびれる。毎日日記を書く。</p>
+<p style="font-size:0.8em;color:#666666"><i>The baseline for the inflected forms below, with no inflection: 食べる → 食べる, しゃべる → 喋る, くたびれる → 草臥れる, 書く → 書く. If these fail too, lookups are broken, not just inflections.</i></p>
+
+<h3>2. 長い活用</h3>
+<p style="font-size:0.8em;color:#666666"><i>On firmware 5.20 and later, the inflected forms in this section and the next one fail: a long-press highlights a single character and opens a lookup of the firmware's choosing, and a selection by hand finds nothing (see https://github.com/jmdict-kindle/jmdict-kindle/issues/35).</i></p>
+<p>野菜をもっと食べなければならなかった。</p>
+<p style="font-size:0.8em;color:#666666"><i>食べなければ → 食べる (たべる), with pitch accent and example sentences. The selection must stop before ならなかった.</i></p>
+<p>会議ではもうしゃべらなければよかったのに。</p>
+<p style="font-size:0.8em;color:#666666"><i>しゃべらなければ, in kana between もう and よかった → 喋る (しゃべる).</i></p>
+<p>一日中歩いてもくたびれなかったそうだ。</p>
+<p style="font-size:0.8em;color:#666666"><i>くたびれなかった, in kana between も and そうだ → 草臥れる (くたびれる).</i></p>
+<p>手紙を書きたかったけど、時間がなかった。</p>
+<p style="font-size:0.8em;color:#666666"><i>書きたかった → 書く. なかった → 無い (ない), not ある.</i></p>
+
+<h3>3. ほかの活用</h3>
+<p>このパンは美味しくありません。友達は来なかった。お金はあります。</p>
+<p style="font-size:0.8em;color:#666666"><i>美味しくありません → 美味しい (adjective). 来なかった → 来る (くる, irregular). あります → 有る (ある).</i></p>
+
+<h3>4. 名前</h3>
+<p>田中さんは夏目漱石の本が好きです。任天堂のゲームで遊ぶ。</p>
+<p style="font-size:0.8em;color:#666666"><i>Names: 田中 → surname Tanaka; 夏目 → Natsume; 漱石 → Sōseki Natsume (novelist); 任天堂 → company Nintendo. 遊ぶ → 遊ぶ (あそぶ), a word, not a name.</i></p>
+
+<h3>5. 優先順位</h3>
+<p>東京は大きい町です。外は寒い。</p>
+<p style="font-size:0.8em;color:#666666"><i>東京 → とうきょう, the capital (in combined, the word before the place names, such as トンキン). 外 → そと (outside), not the rare がい or ほか. 寒い → さむい.</i></p>
+
+<h3>6. 活用しない言葉</h3>
+<p>新しいコンピューターで勉強します。図書館は静かな場所です。</p>
+<p style="font-size:0.8em;color:#666666"><i>コンピューター → computer (katakana). 勉強 → べんきょう, without します. 静か → しずか, without な.</i></p>
+
+<h3>7. 表示</h3>
+<p style="font-size:0.8em;color:#666666"><i>In any entry above: the pitch accent (underline = low, ꜜ = drop, [n]), the 【kanji】 heading, the part-of-speech tags and the Examples block (Japanese with English below). In the Library: each dictionary's cover.</i></p>
+</body>
+</html>

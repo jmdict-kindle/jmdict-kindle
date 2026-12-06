@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package unique-identifier="uid">
+  <metadata>
+    <dc-metadata xmlns:dc="http://purl.org/metadata/dublin_core">
+      <dc:Identifier id="uid">jmdict-device-sample</dc:Identifier>
+      <dc:Title>JMdict device test sample</dc:Title>
+      <!-- Japanese, so that the Kindle looks words up in a Japanese dictionary. -->
+      <dc:Language>ja</dc:Language>
+      <dc:Creator>jmdict-kindle</dc:Creator>
+    </dc-metadata>
+  </metadata>
+  <manifest>
+    <item id="sample" href="sample.html" media-type="text/x-oeb1-document"/>
+  </manifest>
+  <spine>
+    <itemref idref="sample"/>
+  </spine>
+</package>

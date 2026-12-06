@@ -157,6 +157,8 @@ make jmnedict.mobi
 make combined.mobi
 ```
 
+To check a dictionary on your device, `make sample.mobi` builds a short Japanese book. Copy it to the `documents` folder next to the dictionaries and open it: a note below each line says which words to look up and what the dictionary should show. On Linux, `tests/device/upload.sh jmdict` (or `jmnedict` or `combined`) copies the book and that dictionary to a Kindle connected over USB.
+
 Contributing
 ============
 
