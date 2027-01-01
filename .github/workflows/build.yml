@@ -68,7 +68,7 @@ jobs:
         python: ["3.11", "3.15"]
     steps:
     - uses: actions/checkout@v7
-    - uses: astral-sh/setup-uv@v10.4.1  # No major-version tags since v8.
+    - uses: astral-sh/setup-uv@v10.4.2  # No major-version tags since v8.
     - name: test
       run: uv run --python ${{ matrix.python }} make test PYTHON3=python
 
